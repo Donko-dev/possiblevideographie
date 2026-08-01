@@ -42,9 +42,7 @@ possible-videographie/
 ├── .gitignore                  ← exclut les fichiers admin.* de GitHub (si vous utilisez git)
 │
 └── 🔒 Fichiers d'administration — JAMAIS envoyés sur GitHub :
-    ├── admin.html
-    ├── admin.js
-    ├── admin.css
+    ├── admin.html               ← autonome : CSS + JS intégrés dans le fichier
     └── ADMIN-LISEZ-MOI.md      ← instructions détaillées de l'admin
 ```
 
@@ -61,10 +59,8 @@ possible-videographie/
 2. Ouvrez le dépôt → **Add file → Upload files**.
 3. Depuis le sélecteur de fichiers de votre téléphone, ouvrez le dossier
    où vous avez extrait ce zip, et **sélectionnez tous les fichiers SAUF
-   ces 4-là** :
+   ces 2-là** :
    - ❌ `admin.html`
-   - ❌ `admin.js`
-   - ❌ `admin.css`
    - ❌ `ADMIN-LISEZ-MOI.md`
 4. Validez l'envoi ("Commit changes"). Comme il n'y a plus aucun
    sous-dossier, tout tient en une seule sélection multiple.
@@ -100,8 +96,9 @@ puis ouvrez **http://localhost:8000/**
 
 ## 4. Modifier le contenu (sans toucher au code)
 
-Tout se passe avec **`admin.html`** (+ `admin.js` + `admin.css`), un outil
-séparé qui reste sur votre appareil — **jamais publié sur GitHub**.
+Tout se passe avec **`admin.html`**, un fichier unique et autonome (CSS et
+JS intégrés dedans — rien d'autre à charger) qui reste sur votre appareil —
+**jamais publié sur GitHub**.
 
 **Résumé rapide** (détails complets dans `ADMIN-LISEZ-MOI.md`) :
 1. Lancez un serveur local depuis ce dossier (`python3 -m http.server 8000`).
@@ -116,6 +113,15 @@ séparé qui reste sur votre appareil — **jamais publié sur GitHub**.
 Tant que vous n'avez pas téléchargé + republié, vos modifications ne sont
 visibles que dans votre propre navigateur : vos visiteurs continuent de
 voir la version en ligne actuelle.
+
+> **ℹ️ Ouvrir `admin.html` par un simple double-clic ?** L'écran de mot de
+> passe s'affichera désormais correctement dans tous les cas (tout est
+> intégré dans le fichier). Mais une fois connecté, le tableau de bord a
+> besoin de lire `data.json` — et ça, les navigateurs le bloquent
+> systématiquement en ouverture directe (`file://`), quel que soit
+> l'appareil. Le petit serveur local (étape 1 ci-dessus) reste donc
+> nécessaire pour éditer réellement le contenu — ce n'est pas contournable,
+> c'est une protection du navigateur, pas un bug de l'outil.
 
 ---
 
@@ -146,7 +152,34 @@ fichier vidéo autrement que comme un fichier à part entière.
 
 ---
 
-## 6. Points techniques à connaître
+## 6. Remplacer un fichier directement sur GitHub (sans passer par data.json ni l'admin)
+
+Pour les fichiers ci-dessous, **il suffit de renvoyer un fichier portant
+EXACTEMENT le même nom** depuis GitHub (Add file → Upload files) : GitHub
+le détecte comme un remplacement de l'existant, pas un ajout — aucune autre
+manipulation n'est nécessaire, ni dans `data.json`, ni dans l'admin.
+
+| Fichier à remplacer | Rôle |
+|---|---|
+| `logo.png` | Logo affiché sur le site |
+| `logo-white.png` | Logo (version blanche, écran de chargement) |
+| `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png` | Icône d'onglet du navigateur |
+| `apple-touch-icon.png` | Icône si installé sur iPhone/iPad |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png` | Icône si installé sur Android |
+| `og-image.png` | Image affichée au partage du lien (WhatsApp, Instagram...) |
+
+⚠️ **Nuance pour les vidéos/photos du portfolio** (`video1.mp4`, `photo1.jpg`...) :
+remplacer le fichier (même nom) met bien à jour instantanément la vidéo/photo
+affichée — ça, ça marche pareil, sans toucher à `data.json`. Mais le
+**titre et la catégorie** affichés à côté (ex. "Tournage terrain — Cotonou")
+restent ceux d'origine, puisqu'ils sont écrits séparément dans `data.json`.
+Si le nouveau contenu n'a plus rien à voir avec ce titre, un petit tour par
+l'admin (panneau "Réalisations") pour l'ajuster reste recommandé — mais ce
+n'est qu'un texte à corriger, pas une obligation technique.
+
+---
+
+## 7. Points techniques à connaître
 
 - **PWA / Installation** : le bouton "Installer l'app" apparaît automatiquement
   quand le navigateur le permet (Chrome/Edge Android & desktop). Sur iPhone/iPad,
@@ -176,7 +209,7 @@ fichier vidéo autrement que comme un fichier à part entière.
 
 ---
 
-## 7. Icônes et favicons
+## 8. Icônes et favicons
 
 Générés à partir de votre logo : favicon 16×16 et 32×32, icône Apple Touch
 (180×180), icônes PWA 192×192 et 512×512, plus des versions "maskable" pour
