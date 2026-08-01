@@ -1,0 +1,13 @@
+Placez vos photos (.jpg / .png) DIRECTEMENT À LA RACINE du site — au même
+endroit que index.html, style.css, etc. (structure aplatie, sans sous-dossier).
+
+Les noms attendus par défaut (modifiables depuis l'admin, panneau "Réalisations") :
+  photo1.jpg, photo2.jpg, photo3.jpg
+
+Conseils :
+- Compressez vos photos avant de les ajouter (visez moins de 500 Ko chacune)
+  pour un chargement rapide et une bonne mise en cache hors-ligne.
+- Format portrait ou carré recommandé pour la grille (ex. 1080×1350).
+- Ce fichier texte ne gêne en rien le fonctionnement du site — vous pouvez
+  le supprimer une fois vos vraies photos ajoutées (ou simplement ne pas
+  l'envoyer sur GitHub).

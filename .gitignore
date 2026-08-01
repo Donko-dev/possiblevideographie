@@ -1,0 +1,17 @@
+# ============================================================================
+# Ces fichiers sont l'outil d'administration locale : ne doivent JAMAIS
+# être envoyés sur GitHub. Ne les supprimez pas de cette liste si vous
+# utilisez `git add` / `git push` pour publier le site.
+# (Si vous téléversez à la main sur github.com, pensez simplement à ne
+# pas les sélectionner — voir le README.md, section 2.)
+# ============================================================================
+admin.html
+admin.js
+admin.css
+ADMIN-LISEZ-MOI.md
+
+# Fichiers système courants
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

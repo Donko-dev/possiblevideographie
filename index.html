@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Possible Vidéographie — Vidéaste, Cadreur, Monteur, Réalisateur au Bénin</title>
+<meta name="description" content="Donnez une vie à vos idées : Possible Vidéographie transforme vos projets en histoires vidéo et photo percutantes. Contactez-nous sur WhatsApp.">
+<meta name="color-scheme" content="light dark">
+<meta id="metaThemeColor" name="theme-color" content="#0A1B3D">
+
+<!-- Favicons -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Possible Vidéo">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- Open Graph / partage (WhatsApp, Instagram, réseaux) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Possible Vidéographie">
+<meta property="og:url" content="https://VOTRE-UTILISATEUR.github.io/possible-videographie/">
+<meta property="og:title" content="Possible Vidéographie — Vidéaste, Cadreur, Monteur, Réalisateur au Bénin">
+<meta property="og:description" content="Donnez une vie à vos idées : Possible Vidéographie transforme vos projets en histoires vidéo et photo percutantes.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Possible Vidéographie">
+<meta name="twitter:description" content="Donnez une vie à vos idées, c'est ma passion.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-ui="skip.aria">Aller au contenu</a>
+
+<!-- Écran de chargement -->
+<div id="appLoader" class="app-loader" role="status" aria-live="polite">
+  <img src="logo-white.png" alt="Possible Vidéographie" class="app-loader-logo">
+  <span class="app-loader-spinner" aria-hidden="true"></span>
+</div>
+
+<!-- Bandeaux de statut (hors-ligne / aperçu admin) -->
+<div class="status-stack">
+  <div id="offlineBanner" class="status-banner offline-banner"></div>
+  <div id="previewBanner" class="status-banner preview-banner" hidden>
+    <span class="preview-text"></span>
+    <button type="button" class="preview-exit"></button>
+  </div>
+</div>
+
+<noscript>
+  <div style="padding:3rem 1.5rem;text-align:center;font-family:sans-serif;background:#0A1B3D;color:#fff;min-height:100vh;">
+    Ce site a besoin de JavaScript pour afficher son contenu (géré depuis data.json).<br>
+    This site needs JavaScript to display its content (managed from data.json).
+  </div>
+</noscript>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#accueil" class="brand">
+      <span class="brand-badge"><img src="logo.png" alt="Possible Vidéographie" id="headerLogo"></span>
+      <span class="brand-name">Possible Vidéographie</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <ul id="mainNavList"></ul>
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-label="Français">🇫🇷</button>
+        <button type="button" data-lang="en" aria-label="English">🇬🇧</button>
+      </div>
+      <button type="button" class="icon-btn theme-toggle" data-ui-aria="theme.aria" aria-label="Changer de thème">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.7A8.5 8.5 0 0 1 9.3 3.5a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
+      </button>
+      <button type="button" class="btn btn-gold btn-sm install-btn" hidden data-ui="install.button">Installer l'app</button>
+      <button type="button" class="icon-btn hamburger" data-ui-aria="menu.aria" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer">
+  <nav aria-label="Navigation mobile">
+    <ul id="mobileNavList"></ul>
+  </nav>
+  <div class="socials-row" id="drawerSocialsRow"></div>
+  <button type="button" class="btn btn-outline btn-block install-btn" hidden data-ui="install.button" style="margin-top:1.5rem;">Installer l'app</button>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="hero-frame vf-frame" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span><span id="heroEyebrow"></span></p>
+        <h1 id="heroTitle">POSSIBLE VIDÉOGRAPHIE</h1>
+        <p class="hero-tagline" id="heroTagline"></p>
+        <p class="hero-lede" id="heroLede"></p>
+        <div class="hero-actions">
+          <a href="#realisations" id="heroCtaPrimary" class="btn btn-gold"></a>
+          <a href="https://wa.me/" id="heroCtaSecondary" class="btn btn-whatsapp" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo vf-frame">
+          <img id="heroPhoto" src="hero-photographer.jpg" alt="">
+          <span class="hero-photo-tag"><span class="rec-dot" aria-hidden="true"></span><span id="heroPhotoTag"></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span data-ui="hero.scroll">Défiler</span><span class="line"></span></div>
+  </section>
+
+  <!-- RÉALISATIONS -->
+  <section class="section" id="realisations" hidden>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span><span id="portfolioEyebrow"></span></p>
+        <h2 id="portfolioTitle"></h2>
+        <p class="lede" id="portfolioLede"></p>
+      </div>
+      <div class="filters" id="portfolioFilters"></div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- TIKTOK -->
+  <section class="section tiktok-section" id="tiktok" hidden>
+    <div class="container tiktok-grid">
+      <div class="tiktok-copy">
+        <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span><span id="tiktokEyebrow"></span></p>
+        <h2 id="tiktokTitle"></h2>
+        <p id="tiktokLede"></p>
+        <p style="font-size:.85rem;margin-top:1rem;" id="tiktokNote"></p>
+        <div class="tiktok-cta">
+          <a href="https://www.tiktok.com/" id="tiktokCta" target="_blank" rel="noopener" class="btn btn-tiktok">
+            <span class="pulse-ring" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:1.15em;height:1.15em;"><path d="M14 3c.3 2 1.8 3.6 4 3.9V10c-1.4 0-2.8-.4-4-1.2v6.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.05v3.2a2.5 2.5 0 1 0 1.9 2.4V3Z"/></svg>
+            <span class="cta-label"></span>
+          </a>
+        </div>
+      </div>
+      <div class="tiktok-embed-wrap vf-frame" id="tiktokEmbedWrap"></div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="section section-alt" id="a-propos" hidden>
+    <div class="container about-grid">
+      <div class="about-photos">
+        <img id="aboutPhotoMain" class="about-photo-main vf-frame" src="about-main.jpg" alt="">
+        <div class="about-photo-inset-wrap" id="aboutPhotoInsetWrap">
+          <img id="aboutPhotoInset" class="about-photo-inset" src="about-inset.jpg" alt="">
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span><span id="aboutEyebrow"></span></p>
+          <h2 id="aboutTitle"></h2>
+          <p class="lede" id="aboutLede"></p>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITATION -->
+  <section class="section" id="citation" hidden>
+    <div class="container">
+      <div class="quote-block">
+        <div class="quote-photos">
+          <img id="quotePhotoMain" class="quote-photo-main vf-frame" src="quote-main.jpg" alt="">
+          <div class="quote-photo-inset-wrap" id="quotePhotoInsetWrap">
+            <img id="quotePhotoInset" class="quote-photo-inset" src="quote-inset.jpg" alt="">
+          </div>
+        </div>
+        <div class="quote-copy">
+          <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span><span id="quoteEyebrow"></span></p>
+          <blockquote id="quoteText"></blockquote>
+          <p class="quote-attribution"><strong id="quoteAuthor"></strong><span id="quoteAuthorRole"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="customBlocksContainer"></div>
+
+  <!-- TARIFS -->
+  <section class="section section-alt" id="tarifs" hidden>
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span><span id="pricingEyebrow"></span></p>
+        <h2 id="pricingTitle"></h2>
+        <p class="lede" id="pricingLede" style="margin-inline:auto"></p>
+      </div>
+      <div class="pricing-wrap">
+        <div class="price-card vf-frame">
+          <div class="currency-switch" role="group" aria-label="Devise">
+            <button type="button" data-currency="XOF" class="is-active">FCFA</button>
+            <button type="button" data-currency="EUR">EUR</button>
+            <button type="button" data-currency="USD">USD</button>
+          </div>
+          <div class="price-figure-row">
+            <span class="price-label" id="priceLabel"></span>
+          </div>
+          <div class="price-figure" id="priceFigure" data-xof="15000">15 000 FCFA</div>
+          <p class="price-note" id="priceNote"></p>
+          <p class="price-fx-note" id="priceFxNote"></p>
+          <a href="https://wa.me/" id="priceCta" target="_blank" rel="noopener" class="btn btn-gold"></a>
+        </div>
+        <ul class="pricing-list" id="pricingList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" hidden>
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span><span id="contactEyebrow"></span></p>
+        <h2 id="contactTitle"></h2>
+        <p class="lede" id="contactLede" style="margin-inline:auto"></p>
+      </div>
+
+      <div class="contact-grid">
+        <a href="https://wa.me/" id="contactWhatsappLink" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M12.01 2C6.7 2 2.4 6.27 2.4 11.55c0 1.83.5 3.53 1.37 5L2 22l5.6-1.47a9.9 9.9 0 0 0 4.4.99h.01c5.3 0 9.6-4.27 9.6-9.55C21.61 6.27 17.3 2 12.01 2Z"/></svg></div>
+          <h3 id="contactWhatsappTitle"></h3>
+          <p id="contactWhatsappDesc"></p>
+          <strong id="contactWhatsappValue"></strong>
+        </a>
+        <a href="tel:" id="contactCallLink" class="contact-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:22px;height:22px"><path d="M5 4h3.5l1.3 4.5-2 1.6a13 13 0 0 0 6.1 6.1l1.6-2 4.5 1.3V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-1Z"/></svg></div>
+          <h3 id="contactCallTitle"></h3>
+          <p id="contactCallDesc"></p>
+          <strong id="contactCallValue"></strong>
+        </a>
+        <a href="mailto:" id="contactEmailLink" class="contact-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:22px;height:22px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6.5 8 6 8-6"/></svg></div>
+          <h3 id="contactEmailTitle"></h3>
+          <p id="contactEmailDesc"></p>
+          <strong id="contactEmailValue"></strong>
+        </a>
+      </div>
+
+      <div class="contact-socials">
+        <h3 id="contactSocialsTitle" style="margin-bottom:1.1rem;"></h3>
+        <div class="socials-row" id="contactSocialsRow"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-badge"><img id="footerLogo" src="logo.png" alt="Possible Vidéographie" style="height:28px"></span>
+        <p id="footerTagline"></p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4 id="footerNavTitle"></h4>
+          <ul id="footerNavList"></ul>
+        </div>
+        <div class="footer-col">
+          <h4 id="footerContactTitle"></h4>
+          <ul id="footerContactList"></ul>
+        </div>
+        <div class="footer-col">
+          <h4 id="footerFollowTitle"></h4>
+          <div class="socials-row" id="footerFollowRow"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear"></span> Possible Vidéographie — <span id="footerRights"></span></span>
+      <span>Powered by <a href="https://wa.me/2290168729913" target="_blank" rel="noopener" id="footerPoweredBy">EMPIRE DONKO</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast : installation PWA -->
+<div class="toast" id="installToast">
+  <div>
+    <p style="font-weight:700;margin-bottom:.2rem;" data-ui="install.toast.title">Installer Possible Vidéographie</p>
+    <p data-ui="install.toast.desc">Ajoutez le site à votre écran d'accueil.</p>
+  </div>
+  <div class="toast-actions">
+    <button type="button" class="btn btn-outline btn-sm" id="installDismiss" data-ui="install.toast.dismiss">Plus tard</button>
+    <button type="button" class="btn btn-gold btn-sm" id="installAccept" data-ui="install.toast.accept">Installer</button>
+  </div>
+</div>
+
+<!-- Toast : nouvelle version -->
+<div class="toast" id="updateToast">
+  <p class="update-text" data-ui="update.toast">Une nouvelle version est disponible.</p>
+  <div class="toast-actions">
+    <button type="button" class="btn btn-gold btn-sm" id="updateReload" data-ui="update.reload">Actualiser</button>
+  </div>
+</div>
+
+<!-- Modale instructions iOS -->
+<div class="ios-modal" id="iosInstallModal">
+  <div class="ios-modal-card">
+    <p style="font-weight:700;margin-bottom:.8rem;" data-ui="install.ios.title">Installation sur iPhone / iPad</p>
+    <div class="ios-tip">
+      <p><span class="share-glyph">⬆</span> <span data-ui="install.ios.step1">Appuyez sur le bouton Partager</span></p>
+      <p>➕ <span data-ui="install.ios.step2">Choisissez « Sur l'écran d'accueil »</span></p>
+    </div>
+    <button type="button" class="btn btn-outline btn-sm" id="iosInstallClose" style="margin-top:1.2rem;" data-ui="install.ios.close">Fermer</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

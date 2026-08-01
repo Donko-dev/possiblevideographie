@@ -1,0 +1,17 @@
+Placez vos fichiers vidéo (.mp4) DIRECTEMENT À LA RACINE du site — au même
+endroit que index.html, style.css, etc. (structure aplatie, sans sous-dossier).
+
+Les noms attendus par défaut (modifiables depuis l'admin, panneau "Réalisations") :
+  video1.mp4, video2.mp4, video3.mp4, video4.mp4, video5.mp4, video6.mp4
+
+Conseils :
+- Format MP4 (H.264), pensez à compresser vos vidéos avant de les ajouter
+  (des fichiers trop lourds ralentissent le chargement et la mise en cache
+  hors-ligne). Visez autour de 5 à 15 Mo par vidéo courte.
+- Vidéos verticales (Reels/TikTok) : format 9:16, ex. 1080×1920.
+- Vidéos horizontales (Clips/Projets) : format 16:9, ex. 1920×1080.
+- GitHub (sans Git LFS) refuse tout fichier de plus de 100 Mo et déconseille
+  déjà au-delà de 50 Mo — restez sous cette limite par vidéo.
+- Ce fichier texte ne gêne en rien le fonctionnement du site — vous pouvez
+  le supprimer une fois vos vraies vidéos ajoutées (ou simplement ne pas
+  l'envoyer sur GitHub).
