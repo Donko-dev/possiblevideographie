@@ -157,6 +157,16 @@ self.addEventListener("fetch", (event) => {
 
   // Médias (vidéos/photos) : cache-first + mise en cache à la volée
   if (isMediaRequest(url)) {
+    // CORRECTIF LECTURE VIDÉO : les navigateurs demandent les vidéos par
+    // "tranches" (en-tête Range : bytes=...) pour la lecture et le
+    // défilement — c'est ainsi que <video> charge et saute dans le temps.
+    // L'API Cache ne sait pas stocker ni resservir une réponse partielle
+    // (statut 206) : si un Service Worker intercepte ces requêtes, la
+    // vidéo reste bloquée / ne se lance jamais (particulièrement sur
+    // iOS/Safari, très strict là-dessus). On laisse donc ces requêtes
+    // suivre leur chemin réseau normal, sans passer par le Service Worker.
+    if (request.headers.has("range")) return;
+
     event.respondWith(
       (async () => {
         const cached = await caches.match(request);

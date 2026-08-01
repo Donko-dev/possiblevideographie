@@ -40,6 +40,10 @@
       "theme.aria": "Changer de thème",
       "menu.aria": "Ouvrir le menu",
       "play.aria": "Lire la vidéo",
+      "block.contact.whatsapp": "Discuter sur WhatsApp",
+      "block.contact.call": "Appeler",
+      "block.contact.email": "Envoyer un e-mail",
+      "lightbox.close": "Fermer",
       "loading": "Chargement…",
       "data.error": "Impossible de charger data.json. Si vous testez le site en local (double-clic sur index.html), ouvrez-le plutôt via un petit serveur local (ex. VS Code « Live Server », ou `python3 -m http.server`) — les navigateurs bloquent la lecture de fichiers JSON en file://.",
     },
@@ -63,6 +67,10 @@
       "theme.aria": "Toggle theme",
       "menu.aria": "Open menu",
       "play.aria": "Play video",
+      "block.contact.whatsapp": "Chat on WhatsApp",
+      "block.contact.call": "Call",
+      "block.contact.email": "Send an email",
+      "lightbox.close": "Close",
       "loading": "Loading…",
       "data.error": "Could not load data.json. If you're testing the site locally (double-clicking index.html), open it through a small local server instead (e.g. VS Code \"Live Server\", or `python3 -m http.server`) — browsers block reading local JSON files over file://.",
     },
@@ -343,9 +351,15 @@
       img.loading = "lazy";
       img.onerror = function () { this.onerror = null; this.src = placeholderMedia(t("pc.placeholder", lang), idx); };
       media.appendChild(img);
+      media.dataset.mediaType = "image";
+      media.dataset.mediaSrc = item.media.src || "";
     } else {
       const video = el("video");
       video.muted = true; video.loop = true; video.playsInline = true; video.preload = "metadata";
+      // Posés aussi en tant qu'attributs HTML (pas seulement propriétés JS) :
+      // Safari/iOS est strict et vérifie parfois l'attribut lui-même avant
+      // d'autoriser la lecture d'une vidéo en ligne (inline) et coupée.
+      video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", "");
       video.poster = (item.media && item.media.poster) || placeholderMedia(t("pc.placeholder", lang), idx);
       const source = el("source");
       source.src = (item.media && item.media.src) || "";
@@ -356,7 +370,10 @@
       playBtn.type = "button";
       playBtn.setAttribute("aria-label", t("play.aria", lang));
       media.appendChild(playBtn);
+      media.dataset.mediaType = "video";
+      media.dataset.mediaSrc = (item.media && item.media.src) || "";
     }
+    media.dataset.mediaTitle = textField(item.title, lang);
 
     if (filterLabel) media.appendChild(el("span", "pc-tag", textField(filterLabel.label, lang)));
     card.appendChild(media);
@@ -496,6 +513,26 @@
         a.href = block.buttonHref;
         btnWrap.appendChild(a);
         wrap.appendChild(btnWrap);
+      }
+      if (block.showContactButtons) {
+        const social = data.social || {};
+        const row = el("div", "custom-block-contact-btns");
+        if (social.whatsapp) {
+          const a = el("a", "btn btn-whatsapp", t("block.contact.whatsapp", lang));
+          a.href = social.whatsapp; a.target = "_blank"; a.rel = "noopener";
+          row.appendChild(a);
+        }
+        if (social.phone) {
+          const a = el("a", "btn btn-outline", t("block.contact.call", lang));
+          a.href = "tel:" + social.phone;
+          row.appendChild(a);
+        }
+        if (social.email) {
+          const a = el("a", "btn btn-outline", t("block.contact.email", lang));
+          a.href = "mailto:" + social.email;
+          row.appendChild(a);
+        }
+        wrap.appendChild(row);
       }
       section.appendChild(wrap);
       container.appendChild(section);
@@ -729,23 +766,68 @@
     const canHover = window.matchMedia("(hover: hover)").matches;
     document.querySelectorAll(".pc-media").forEach((wrap) => {
       const video = wrap.querySelector("video");
-      const playBtn = wrap.querySelector(".pc-play");
-      if (!video) return;
-      if (canHover) {
+      if (video && canHover) {
         wrap.addEventListener("mouseenter", () => { video.play().catch(() => {}); });
         wrap.addEventListener("mouseleave", () => { video.pause(); video.currentTime = 0; });
       }
-      if (playBtn) {
-        playBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const playing = wrap.getAttribute("data-playing") === "true";
-          if (playing) { video.pause(); wrap.setAttribute("data-playing", "false"); }
-          else { video.muted = false; video.controls = true; video.play().catch(() => {}); wrap.setAttribute("data-playing", "true"); }
-        });
-        video.addEventListener("pause", () => wrap.setAttribute("data-playing", "false"));
-        video.addEventListener("play", () => wrap.setAttribute("data-playing", "true"));
-      }
+      // Clic (photo ou vidéo) => ouvre le lightbox en grand, sans quitter la page.
+      wrap.addEventListener("click", () => {
+        const { mediaType, mediaSrc, mediaTitle } = wrap.dataset;
+        if (!mediaSrc) return;
+        if (video) { video.pause(); }
+        openMediaLightbox(mediaType, mediaSrc, mediaTitle || "");
+      });
     });
+  }
+
+  /* ============================================================================
+     LIGHTBOX MÉDIA (photos/vidéos du portfolio, en grand, sans quitter la page)
+     ============================================================================ */
+  function openMediaLightbox(type, src, title) {
+    const lb = document.getElementById("mediaLightbox");
+    const stage = document.getElementById("mediaLightboxStage");
+    if (!lb || !stage || !src) return;
+    clear(stage);
+    if (type === "image") {
+      const img = el("img");
+      img.src = src;
+      img.alt = title || "";
+      stage.appendChild(img);
+    } else {
+      const video = el("video");
+      video.src = src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", "");
+      stage.appendChild(video);
+      video.play().catch(() => {});
+    }
+    lb.classList.add("is-visible");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMediaLightbox() {
+    const lb = document.getElementById("mediaLightbox");
+    const stage = document.getElementById("mediaLightboxStage");
+    if (!lb || !lb.classList.contains("is-visible")) return;
+    lb.classList.remove("is-visible");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (stage) {
+      const v = stage.querySelector("video");
+      if (v) v.pause();
+      clear(stage);
+    }
+  }
+  function initMediaLightbox() {
+    const lb = document.getElementById("mediaLightbox");
+    if (!lb) return;
+    const stage = document.getElementById("mediaLightboxStage");
+    const closeBtn = document.getElementById("mediaLightboxClose");
+    if (closeBtn) closeBtn.addEventListener("click", closeMediaLightbox);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeMediaLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMediaLightbox(); });
   }
 
   const FX_SYMBOLS = { XOF: { symbol: "FCFA", position: "after" }, EUR: { symbol: "€", position: "after" }, USD: { symbol: "$", position: "before" } };
@@ -907,6 +989,7 @@
     initThemeToggle();
     initHeaderScroll();
     initMobileDrawer();
+    initMediaLightbox();
     initInstallPrompt();
     initOfflineBanner();
     registerServiceWorker();

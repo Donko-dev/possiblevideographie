@@ -22,17 +22,17 @@
 <!-- Open Graph / partage (WhatsApp, Instagram, réseaux) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Possible Vidéographie">
-<meta property="og:url" content="https://VOTRE-UTILISATEUR.github.io/possible-videographie/">
+<meta property="og:url" content="https://donko-dev.github.io/possiblevideographie/">
 <meta property="og:title" content="Possible Vidéographie — Vidéaste, Cadreur, Monteur, Réalisateur au Bénin">
 <meta property="og:description" content="Donnez une vie à vos idées : Possible Vidéographie transforme vos projets en histoires vidéo et photo percutantes.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://donko-dev.github.io/possiblevideographie/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Possible Vidéographie">
 <meta name="twitter:description" content="Donnez une vie à vos idées, c'est ma passion.">
-<meta name="twitter:image" content="og-image.png">
+<meta name="twitter:image" content="https://donko-dev.github.io/possiblevideographie/og-image.png">
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -312,6 +312,12 @@
   <div class="toast-actions">
     <button type="button" class="btn btn-gold btn-sm" id="updateReload" data-ui="update.reload">Actualiser</button>
   </div>
+</div>
+
+<!-- Lightbox média portfolio (photo/vidéo en grand, sans quitter la page) -->
+<div class="media-lightbox" id="mediaLightbox" aria-hidden="true">
+  <button type="button" class="media-lightbox-close" id="mediaLightboxClose" aria-label="Fermer" data-ui-aria="lightbox.close">✕</button>
+  <div class="media-lightbox-stage" id="mediaLightboxStage"></div>
 </div>
 
 <!-- Modale instructions iOS -->

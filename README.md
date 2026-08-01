@@ -12,6 +12,14 @@ au même niveau, à la racine. C'est fait exprès, pour pouvoir tout envoyer
 sur GitHub **depuis un téléphone**, en une seule sélection multiple de
 fichiers (les téléphones ne permettent pas d'envoyer un dossier entier).
 
+> **🆕 Dernière mise à jour :**
+> - Nouvelle section **Contrats & Partenariats** (boutons WhatsApp/Appel/Email connectés à vos coordonnées).
+> - Vidéos et photos du portfolio désormais **visualisables en grand directement sur la page** (lightbox), sans quitter le site.
+> - Correction : les vidéos ne se lançaient pas une fois le site en ligne (conflit entre le mode hors-ligne et la lecture vidéo).
+> - Correction : sur iPhone, une fois l'app **installée** sur l'écran d'accueil, le logo et le bouton menu passaient sous l'heure/la batterie.
+> - Correction : le logo n'apparaissait pas quand quelqu'un partageait le lien du site sur WhatsApp/Instagram.
+> - Admin : les **photos du portfolio** peuvent maintenant être importées directement depuis votre téléphone (comme le logo ou les autres photos du site).
+
 ---
 
 ## 1. Structure du projet (tout est à plat, aucun sous-dossier)
@@ -63,10 +71,11 @@ possible-videographie/
 5. **Settings → Pages → Source : "Deploy from a branch"**, branche `main`,
    dossier `/ (root)` → Save.
 6. Votre site sera disponible à
-   `https://VOTRE-UTILISATEUR.github.io/possible-videographie/` après
+   `https://donko-dev.github.io/possiblevideographie/` après
    1 à 2 minutes.
-7. Ouvrez `data.json` sur GitHub et mettez à jour le champ `meta.siteUrl`
-   avec cette adresse exacte (utile pour les aperçus de lien WhatsApp/Instagram).
+7. Cette adresse est déjà renseignée dans `index.html` (balises de partage)
+   et dans `meta.siteUrl` (`data.json`) — si vous recréez un jour le dépôt
+   sous un autre nom, pensez à mettre à jour ces deux endroits.
 
 *(Si votre sélecteur de fichiers limite le nombre de fichiers choisis en
 une fois, faites l'envoi en 2 ou 3 fois — GitHub complète le dépôt à
@@ -112,16 +121,28 @@ voir la version en ligne actuelle.
 
 ## 5. Ajouter vos vraies vidéos / photos
 
-Le portfolio est livré avec 9 emplacements de démonstration. Pour les
-remplacer, déposez vos fichiers **directement à la racine du site** (à
-côté de `index.html`, plus de sous-dossier `assets/`) :
-- `photo1.jpg`, `photo2.jpg`, `photo3.jpg`
-- `video1.mp4` à `video6.mp4`
+Le portfolio est livré avec 9 emplacements de démonstration. Deux méthodes,
+selon le type de média :
 
-(voir `LISEZ-MOI-photos.txt` et `LISEZ-MOI-videos.txt` pour le détail),
-ou changez les noms de fichiers depuis l'admin (panneau "Réalisations",
-champ "Nom du fichier") pour qu'ils correspondent aux vôtres. Une fois
-ajoutés, envoyez-les sur GitHub comme les autres fichiers (étape 2).
+**📷 Photos — deux façons de faire :**
+1. **Le plus simple** : dans l'admin, panneau "Réalisations", ouvrez le
+   projet concerné et utilisez le bouton **"Importer directement une
+   photo"** — elle est alors intégrée directement dans `data.json` (aucun
+   fichier séparé à envoyer sur GitHub). Pratique, mais alourdit un peu
+   `data.json`.
+2. **Le plus léger** : déposez le fichier **à la racine du site** (ex.
+   `photo1.jpg`), puis indiquez juste son nom dans le champ "Nom du
+   fichier" de l'admin. Envoyez ensuite le fichier sur GitHub comme les
+   autres (étape 2).
+
+**🎥 Vidéos — une seule façon possible :**
+Une vidéo ne peut PAS être intégrée dans `data.json` (bien trop volumineux).
+Déposez donc le fichier **à la racine du site** (`video1.mp4` à
+`video6.mp4`, voir `LISEZ-MOI-videos.txt`), indiquez son nom dans l'admin
+(panneau "Réalisations"), puis envoyez-le sur GitHub comme les autres
+fichiers (étape 2). C'est la seule étape qui ne peut pas se faire
+entièrement depuis l'admin — GitHub Pages ne pouvant pas héberger de
+fichier vidéo autrement que comme un fichier à part entière.
 
 ---
 

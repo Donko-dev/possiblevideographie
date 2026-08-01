@@ -1,7 +1,6 @@
 {
   "_info": "Fichier de contenu de Possible Vidéographie. Modifiez-le via admin.html — évitez de l'éditer à la main pour ne pas casser le JSON. / Content file for Possible Vidéographie. Edit it via admin.html.",
   "schemaVersion": 1,
-
   "meta": {
     "brandName": "Possible Vidéographie",
     "poweredBy": "EMPIRE DONKO",
@@ -10,7 +9,7 @@
     "logo": "logo.png",
     "logoWhite": "logo-white.png",
     "ogImage": "og-image.png",
-    "siteUrl": "https://VOTRE-UTILISATEUR.github.io/possible-videographie/",
+    "siteUrl": "https://donko-dev.github.io/possiblevideographie/",
     "metaTitle": {
       "fr": "Possible Vidéographie — Vidéaste, Cadreur, Monteur, Réalisateur au Bénin",
       "en": "Possible Vidéographie — Videographer, Camera Operator, Editor, Director in Benin"
@@ -20,28 +19,95 @@
       "en": "Give your ideas a life: Possible Vidéographie turns your projects into powerful video and photo stories. Reach out on WhatsApp."
     }
   },
-
   "theme": {
     "activePreset": "moderne",
-    "light": { "bg": "#F7F9FC", "bgElevated": "#FFFFFF", "bgAlt": "#EEF2FA", "text": "#0A1B3D", "textSoft": "#4A5674" },
-    "dark":  { "bg": "#071531", "bgElevated": "#0D2456", "bgAlt": "#0A1E49", "text": "#F5F8FF", "textSoft": "#ABBBE3" },
-    "brand": { "navy": "#0A1B3D", "blueDeep": "#0A2A6B", "blue": "#1656D6", "blueLight": "#4F86F2", "gold": "#F4B740", "goldBright": "#FFD866" }
+    "light": {
+      "bg": "#F7F9FC",
+      "bgElevated": "#FFFFFF",
+      "bgAlt": "#EEF2FA",
+      "text": "#0A1B3D",
+      "textSoft": "#4A5674"
+    },
+    "dark": {
+      "bg": "#071531",
+      "bgElevated": "#0D2456",
+      "bgAlt": "#0A1E49",
+      "text": "#F5F8FF",
+      "textSoft": "#ABBBE3"
+    },
+    "brand": {
+      "navy": "#0A1B3D",
+      "blueDeep": "#0A2A6B",
+      "blue": "#1656D6",
+      "blueLight": "#4F86F2",
+      "gold": "#F4B740",
+      "goldBright": "#FFD866"
+    }
   },
-
   "fontPresets": {
-    "moderne":   { "label": "Moderne (par défaut)", "display": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif", "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" },
-    "classique": { "label": "Classique (serif)", "display": "Georgia, 'Times New Roman', ui-serif, serif", "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" },
-    "technique": { "label": "Technique (mono)", "display": "ui-monospace, 'Cascadia Code', 'Roboto Mono', Consolas, monospace", "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }
+    "moderne": {
+      "label": "Moderne (par défaut)",
+      "display": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    },
+    "classique": {
+      "label": "Classique (serif)",
+      "display": "Georgia, 'Times New Roman', ui-serif, serif",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    },
+    "technique": {
+      "label": "Technique (mono)",
+      "display": "ui-monospace, 'Cascadia Code', 'Roboto Mono', Consolas, monospace",
+      "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    }
   },
-
   "nav": [
-    { "id": "home",      "enabled": true, "label": { "fr": "Accueil",      "en": "Home" },      "href": "#accueil" },
-    { "id": "portfolio", "enabled": true, "label": { "fr": "Réalisations", "en": "Portfolio" }, "href": "#realisations" },
-    { "id": "about",     "enabled": true, "label": { "fr": "À propos",     "en": "About" },      "href": "#a-propos" },
-    { "id": "pricing",   "enabled": true, "label": { "fr": "Tarifs",       "en": "Pricing" },    "href": "#tarifs" },
-    { "id": "contact",   "enabled": true, "label": { "fr": "Contact",      "en": "Contact" },    "href": "#contact" }
+    {
+      "id": "home",
+      "enabled": true,
+      "label": {
+        "fr": "Accueil",
+        "en": "Home"
+      },
+      "href": "#accueil"
+    },
+    {
+      "id": "portfolio",
+      "enabled": true,
+      "label": {
+        "fr": "Réalisations",
+        "en": "Portfolio"
+      },
+      "href": "#realisations"
+    },
+    {
+      "id": "about",
+      "enabled": true,
+      "label": {
+        "fr": "À propos",
+        "en": "About"
+      },
+      "href": "#a-propos"
+    },
+    {
+      "id": "pricing",
+      "enabled": true,
+      "label": {
+        "fr": "Tarifs",
+        "en": "Pricing"
+      },
+      "href": "#tarifs"
+    },
+    {
+      "id": "contact",
+      "enabled": true,
+      "label": {
+        "fr": "Contact",
+        "en": "Contact"
+      },
+      "href": "#contact"
+    }
   ],
-
   "social": {
     "whatsapp": "https://wa.me/2290168729913",
     "whatsappDisplay": "+229 01 68 72 99 13",
@@ -53,151 +119,576 @@
     "instagram": "https://www.instagram.com/possible_astephile",
     "snapchat": "https://www.snapchat.com/add/m_zakari254120"
   },
-
   "sections": {
     "hero": {
       "enabled": true,
-      "eyebrow": { "fr": "Vidéaste • Cadreur • Photographe • Monteur • Réalisateur", "en": "Videographer • Camera Operator • Photographer • Editor • Director" },
+      "eyebrow": {
+        "fr": "Vidéaste • Cadreur • Photographe • Monteur • Réalisateur",
+        "en": "Videographer • Camera Operator • Photographer • Editor • Director"
+      },
       "title": "POSSIBLE VIDÉOGRAPHIE",
-      "tagline": { "fr": "Donnez une vie à vos idées, c'est ma passion.", "en": "Giving your ideas a life — that's my passion." },
-      "lede": { "fr": "Je transforme vos idées en Projet & Histoire : tournages, montage créatif et storytelling pensés pour marquer les esprits.", "en": "I turn your ideas into Projects & Stories: filming, creative editing and storytelling made to leave a mark." },
-      "ctaPrimaryLabel": { "fr": "Voir les réalisations", "en": "View my work" },
+      "tagline": {
+        "fr": "Donnez une vie à vos idées, c'est ma passion.",
+        "en": "Giving your ideas a life — that's my passion."
+      },
+      "lede": {
+        "fr": "Je transforme vos idées en Projet & Histoire : tournages, montage créatif et storytelling pensés pour marquer les esprits.",
+        "en": "I turn your ideas into Projects & Stories: filming, creative editing and storytelling made to leave a mark."
+      },
+      "ctaPrimaryLabel": {
+        "fr": "Voir les réalisations",
+        "en": "View my work"
+      },
       "ctaPrimaryHref": "#realisations",
-      "ctaSecondaryLabel": { "fr": "Me contacter sur WhatsApp", "en": "Message me on WhatsApp" },
+      "ctaSecondaryLabel": {
+        "fr": "Me contacter sur WhatsApp",
+        "en": "Message me on WhatsApp"
+      },
       "ctaSecondaryHref": "https://wa.me/2290168729913",
       "photo": "hero-photographer.jpg",
-      "photoAlt": { "fr": "Le vidéaste de Possible Vidéographie en plein tournage, smartphone monté sur stabilisateur", "en": "Possible Vidéographie's videographer filming, smartphone mounted on a gimbal" },
-      "photoTag": { "fr": "En tournage", "en": "On set" }
+      "photoAlt": {
+        "fr": "Le vidéaste de Possible Vidéographie en plein tournage, smartphone monté sur stabilisateur",
+        "en": "Possible Vidéographie's videographer filming, smartphone mounted on a gimbal"
+      },
+      "photoTag": {
+        "fr": "En tournage",
+        "en": "On set"
+      }
     },
-
     "portfolio": {
       "enabled": true,
-      "eyebrow": { "fr": "Réalisations", "en": "Portfolio" },
-      "title": { "fr": "Un aperçu de mes tournages", "en": "A look at my recent work" },
-      "lede": { "fr": "Tournages sur le terrain, montage créatif, photographie et storytelling — une sélection de projets récents.", "en": "Field shoots, creative editing, photography and storytelling — a selection of recent projects." },
+      "eyebrow": {
+        "fr": "Réalisations",
+        "en": "Portfolio"
+      },
+      "title": {
+        "fr": "Un aperçu de mes tournages",
+        "en": "A look at my recent work"
+      },
+      "lede": {
+        "fr": "Tournages sur le terrain, montage créatif, photographie et storytelling — une sélection de projets récents.",
+        "en": "Field shoots, creative editing, photography and storytelling — a selection of recent projects."
+      },
       "filters": [
-        { "id": "all",    "label": { "fr": "Tout", "en": "All" } },
-        { "id": "reels",  "label": { "fr": "Reels/TikTok", "en": "Reels/TikTok" } },
-        { "id": "clips",  "label": { "fr": "Clips/Projets", "en": "Clips/Projects" } },
-        { "id": "photos", "label": { "fr": "Photos", "en": "Photos" } }
+        {
+          "id": "all",
+          "label": {
+            "fr": "Tout",
+            "en": "All"
+          }
+        },
+        {
+          "id": "reels",
+          "label": {
+            "fr": "Reels/TikTok",
+            "en": "Reels/TikTok"
+          }
+        },
+        {
+          "id": "clips",
+          "label": {
+            "fr": "Clips/Projets",
+            "en": "Clips/Projects"
+          }
+        },
+        {
+          "id": "photos",
+          "label": {
+            "fr": "Photos",
+            "en": "Photos"
+          }
+        }
       ],
       "items": [
-        { "id": "item1", "enabled": true, "category": "reels", "ratio": "vertical",
-          "title": { "fr": "Tournage terrain — Cotonou", "en": "Field shoot — Cotonou" },
-          "desc": { "fr": "Prise de vue mobile en conditions réelles, format vertical prêt pour les réseaux.", "en": "Mobile filming in real conditions, vertical format ready for social media." },
-          "media": { "type": "video", "src": "video1.mp4", "poster": "" } },
-        { "id": "item2", "enabled": true, "category": "clips", "ratio": "horizontal",
-          "title": { "fr": "Clip promotionnel", "en": "Promotional clip" },
-          "desc": { "fr": "Montage dynamique pensé pour capter l'attention dès les premières secondes.", "en": "Dynamic edit designed to grab attention from the very first seconds." },
-          "media": { "type": "video", "src": "video2.mp4", "poster": "" } },
-        { "id": "item3", "enabled": true, "category": "photos", "ratio": "square",
-          "title": { "fr": "Séance portrait", "en": "Portrait session" },
-          "desc": { "fr": "Cadrage soigné, lumière naturelle, direction artistique sur mesure.", "en": "Careful framing, natural light, tailored art direction." },
-          "media": { "type": "image", "src": "photo1.jpg" } },
-        { "id": "item4", "enabled": true, "category": "reels", "ratio": "vertical",
-          "title": { "fr": "Storytelling — Événement", "en": "Storytelling — Event" },
-          "desc": { "fr": "Une histoire racontée en quelques plans, pensée pour les Reels et TikTok.", "en": "A story told in a few shots, built for Reels and TikTok." },
-          "media": { "type": "video", "src": "video3.mp4", "poster": "" } },
-        { "id": "item5", "enabled": true, "category": "clips", "ratio": "horizontal",
-          "title": { "fr": "Montage créatif — Teaser", "en": "Creative edit — Teaser" },
-          "desc": { "fr": "Rythme, transitions et sound design pour un teaser qui donne envie d'en voir plus.", "en": "Pace, transitions and sound design for a teaser that leaves you wanting more." },
-          "media": { "type": "video", "src": "video4.mp4", "poster": "" } },
-        { "id": "item6", "enabled": true, "category": "photos", "ratio": "square",
-          "title": { "fr": "Cadrage événementiel", "en": "Event framing" },
-          "desc": { "fr": "Couverture photo complète, du détail à l'ambiance générale.", "en": "Full photo coverage, from the small details to the overall mood." },
-          "media": { "type": "image", "src": "photo2.jpg" } },
-        { "id": "item7", "enabled": true, "category": "reels", "ratio": "vertical",
-          "title": { "fr": "Coulisses de tournage", "en": "Behind the scenes" },
-          "desc": { "fr": "L'envers du décor, format court et vertical pour vos réseaux.", "en": "Behind the scenes footage, short vertical format for your socials." },
-          "media": { "type": "video", "src": "video5.mp4", "poster": "" } },
-        { "id": "item8", "enabled": true, "category": "clips", "ratio": "horizontal",
-          "title": { "fr": "Reportage court", "en": "Short documentary" },
-          "desc": { "fr": "Un format plus long pour raconter un projet en profondeur.", "en": "A longer format to tell a project's story in depth." },
-          "media": { "type": "video", "src": "video6.mp4", "poster": "" } },
-        { "id": "item9", "enabled": true, "category": "photos", "ratio": "square",
-          "title": { "fr": "Reportage terrain", "en": "Field report" },
-          "desc": { "fr": "Photographie documentaire sur le terrain, entre spontanéité et cadrage précis.", "en": "Documentary photography in the field, between spontaneity and precise framing." },
-          "media": { "type": "image", "src": "photo3.jpg" } }
+        {
+          "id": "item1",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Tournage terrain — Cotonou",
+            "en": "Field shoot — Cotonou"
+          },
+          "desc": {
+            "fr": "Prise de vue mobile en conditions réelles, format vertical prêt pour les réseaux.",
+            "en": "Mobile filming in real conditions, vertical format ready for social media."
+          },
+          "media": {
+            "type": "video",
+            "src": "video1.mp4",
+            "poster": ""
+          }
+        },
+        {
+          "id": "item2",
+          "enabled": true,
+          "category": "clips",
+          "ratio": "horizontal",
+          "title": {
+            "fr": "Clip promotionnel",
+            "en": "Promotional clip"
+          },
+          "desc": {
+            "fr": "Montage dynamique pensé pour capter l'attention dès les premières secondes.",
+            "en": "Dynamic edit designed to grab attention from the very first seconds."
+          },
+          "media": {
+            "type": "video",
+            "src": "video2.mp4",
+            "poster": ""
+          }
+        },
+        {
+          "id": "item3",
+          "enabled": true,
+          "category": "photos",
+          "ratio": "square",
+          "title": {
+            "fr": "Séance portrait",
+            "en": "Portrait session"
+          },
+          "desc": {
+            "fr": "Cadrage soigné, lumière naturelle, direction artistique sur mesure.",
+            "en": "Careful framing, natural light, tailored art direction."
+          },
+          "media": {
+            "type": "image",
+            "src": "photo1.jpg"
+          }
+        },
+        {
+          "id": "item4",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Storytelling — Événement",
+            "en": "Storytelling — Event"
+          },
+          "desc": {
+            "fr": "Une histoire racontée en quelques plans, pensée pour les Reels et TikTok.",
+            "en": "A story told in a few shots, built for Reels and TikTok."
+          },
+          "media": {
+            "type": "video",
+            "src": "video3.mp4",
+            "poster": ""
+          }
+        },
+        {
+          "id": "item5",
+          "enabled": true,
+          "category": "clips",
+          "ratio": "horizontal",
+          "title": {
+            "fr": "Montage créatif — Teaser",
+            "en": "Creative edit — Teaser"
+          },
+          "desc": {
+            "fr": "Rythme, transitions et sound design pour un teaser qui donne envie d'en voir plus.",
+            "en": "Pace, transitions and sound design for a teaser that leaves you wanting more."
+          },
+          "media": {
+            "type": "video",
+            "src": "video4.mp4",
+            "poster": ""
+          }
+        },
+        {
+          "id": "item6",
+          "enabled": true,
+          "category": "photos",
+          "ratio": "square",
+          "title": {
+            "fr": "Cadrage événementiel",
+            "en": "Event framing"
+          },
+          "desc": {
+            "fr": "Couverture photo complète, du détail à l'ambiance générale.",
+            "en": "Full photo coverage, from the small details to the overall mood."
+          },
+          "media": {
+            "type": "image",
+            "src": "photo2.jpg"
+          }
+        },
+        {
+          "id": "item7",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Coulisses de tournage",
+            "en": "Behind the scenes"
+          },
+          "desc": {
+            "fr": "L'envers du décor, format court et vertical pour vos réseaux.",
+            "en": "Behind the scenes footage, short vertical format for your socials."
+          },
+          "media": {
+            "type": "video",
+            "src": "video5.mp4",
+            "poster": ""
+          }
+        },
+        {
+          "id": "item8",
+          "enabled": true,
+          "category": "clips",
+          "ratio": "horizontal",
+          "title": {
+            "fr": "Reportage court",
+            "en": "Short documentary"
+          },
+          "desc": {
+            "fr": "Un format plus long pour raconter un projet en profondeur.",
+            "en": "A longer format to tell a project's story in depth."
+          },
+          "media": {
+            "type": "video",
+            "src": "video6.mp4",
+            "poster": ""
+          }
+        },
+        {
+          "id": "item9",
+          "enabled": true,
+          "category": "photos",
+          "ratio": "square",
+          "title": {
+            "fr": "Reportage terrain",
+            "en": "Field report"
+          },
+          "desc": {
+            "fr": "Photographie documentaire sur le terrain, entre spontanéité et cadrage précis.",
+            "en": "Documentary photography in the field, between spontaneity and precise framing."
+          },
+          "media": {
+            "type": "image",
+            "src": "photo3.jpg"
+          }
+        }
       ]
     },
-
     "tiktok": {
       "enabled": true,
-      "eyebrow": { "fr": "En direct sur TikTok", "en": "Live on TikTok" },
-      "title": { "fr": "Suivez mes vidéos, sans rien cliquer", "en": "Follow my videos, no clicking needed" },
-      "lede": { "fr": "Retrouvez ici mes dernières publications TikTok, intégrées directement sur le site. Suivez-moi pour ne rien manquer de mes prochains tournages.", "en": "Find my latest TikTok posts embedded right here on the site. Follow me so you never miss a new shoot." },
-      "note": { "fr": "Astuce : selon votre connexion et les réglages de TikTok, une vidéo peut demander un premier appui pour démarrer le son — c'est une règle des navigateurs, pas la nôtre 🙂", "en": "Note: depending on your connection and TikTok's own settings, a video may need one tap to start the sound — that's a browser rule, not ours 🙂" },
-      "ctaLabel": { "fr": "Suivre sur TikTok", "en": "Follow on TikTok" }
+      "eyebrow": {
+        "fr": "En direct sur TikTok",
+        "en": "Live on TikTok"
+      },
+      "title": {
+        "fr": "Suivez mes vidéos, sans rien cliquer",
+        "en": "Follow my videos, no clicking needed"
+      },
+      "lede": {
+        "fr": "Retrouvez ici mes dernières publications TikTok, intégrées directement sur le site. Suivez-moi pour ne rien manquer de mes prochains tournages.",
+        "en": "Find my latest TikTok posts embedded right here on the site. Follow me so you never miss a new shoot."
+      },
+      "note": {
+        "fr": "Astuce : selon votre connexion et les réglages de TikTok, une vidéo peut demander un premier appui pour démarrer le son — c'est une règle des navigateurs, pas la nôtre 🙂",
+        "en": "Note: depending on your connection and TikTok's own settings, a video may need one tap to start the sound — that's a browser rule, not ours 🙂"
+      },
+      "ctaLabel": {
+        "fr": "Suivre sur TikTok",
+        "en": "Follow on TikTok"
+      }
     },
-
     "about": {
       "enabled": true,
-      "eyebrow": { "fr": "À propos", "en": "About" },
-      "title": { "fr": "Un savoir-faire complet, du tournage au montage", "en": "Complete know-how, from filming to editing" },
-      "lede": { "fr": "Basé au Bénin, j'accompagne particuliers, entreprises et événements dans la création de contenus vidéo et photo qui racontent une histoire vraie.", "en": "Based in Benin, I help individuals, businesses and events create video and photo content that tells a real story." },
+      "eyebrow": {
+        "fr": "À propos",
+        "en": "About"
+      },
+      "title": {
+        "fr": "Un savoir-faire complet, du tournage au montage",
+        "en": "Complete know-how, from filming to editing"
+      },
+      "lede": {
+        "fr": "Basé au Bénin, j'accompagne particuliers, entreprises et événements dans la création de contenus vidéo et photo qui racontent une histoire vraie.",
+        "en": "Based in Benin, I help individuals, businesses and events create video and photo content that tells a real story."
+      },
       "photoMain": "about-main.jpg",
       "photoInset": "about-inset.jpg",
-      "photoAlt": { "fr": "Le vidéaste de Possible Vidéographie sur le terrain", "en": "Possible Vidéographie's videographer in the field" },
+      "photoAlt": {
+        "fr": "Le vidéaste de Possible Vidéographie sur le terrain",
+        "en": "Possible Vidéographie's videographer in the field"
+      },
       "skills": [
-        { "id": "videaste",    "enabled": true, "icon": "camera",     "title": { "fr": "Vidéaste", "en": "Videographer" },      "desc": { "fr": "Captation professionnelle adaptée à chaque projet, du format court aux tournages longs.", "en": "Professional filming adapted to every project, from short-form to long shoots." } },
-        { "id": "cadreur",     "enabled": true, "icon": "viewfinder", "title": { "fr": "Cadreur", "en": "Camera Operator" },     "desc": { "fr": "Un œil pour le cadrage, la stabilité et la composition de chaque plan.", "en": "An eye for framing, stability and composition in every shot." } },
-        { "id": "photographe", "enabled": true, "icon": "aperture",   "title": { "fr": "Photographe", "en": "Photographer" },    "desc": { "fr": "Portraits, événements et reportages, en lumière naturelle ou en studio.", "en": "Portraits, events and reportage, in natural light or studio." } },
-        { "id": "monteur",     "enabled": true, "icon": "timeline",   "title": { "fr": "Monteur", "en": "Editor" },              "desc": { "fr": "Montage rythmé, étalonnage et sound design pour un rendu impactant.", "en": "Well-paced editing, color grading and sound design for real impact." } },
-        { "id": "realisateur", "enabled": true, "icon": "clapper",    "title": { "fr": "Réalisateur", "en": "Director" },        "desc": { "fr": "De l'idée au produit fini : direction artistique et vision d'ensemble.", "en": "From idea to finished piece: art direction and overall vision." } }
+        {
+          "id": "videaste",
+          "enabled": true,
+          "icon": "camera",
+          "title": {
+            "fr": "Vidéaste",
+            "en": "Videographer"
+          },
+          "desc": {
+            "fr": "Captation professionnelle adaptée à chaque projet, du format court aux tournages longs.",
+            "en": "Professional filming adapted to every project, from short-form to long shoots."
+          }
+        },
+        {
+          "id": "cadreur",
+          "enabled": true,
+          "icon": "viewfinder",
+          "title": {
+            "fr": "Cadreur",
+            "en": "Camera Operator"
+          },
+          "desc": {
+            "fr": "Un œil pour le cadrage, la stabilité et la composition de chaque plan.",
+            "en": "An eye for framing, stability and composition in every shot."
+          }
+        },
+        {
+          "id": "photographe",
+          "enabled": true,
+          "icon": "aperture",
+          "title": {
+            "fr": "Photographe",
+            "en": "Photographer"
+          },
+          "desc": {
+            "fr": "Portraits, événements et reportages, en lumière naturelle ou en studio.",
+            "en": "Portraits, events and reportage, in natural light or studio."
+          }
+        },
+        {
+          "id": "monteur",
+          "enabled": true,
+          "icon": "timeline",
+          "title": {
+            "fr": "Monteur",
+            "en": "Editor"
+          },
+          "desc": {
+            "fr": "Montage rythmé, étalonnage et sound design pour un rendu impactant.",
+            "en": "Well-paced editing, color grading and sound design for real impact."
+          }
+        },
+        {
+          "id": "realisateur",
+          "enabled": true,
+          "icon": "clapper",
+          "title": {
+            "fr": "Réalisateur",
+            "en": "Director"
+          },
+          "desc": {
+            "fr": "De l'idée au produit fini : direction artistique et vision d'ensemble.",
+            "en": "From idea to finished piece: art direction and overall vision."
+          }
+        }
       ]
     },
-
     "quote": {
       "enabled": true,
-      "eyebrow": { "fr": "Dans ses mots", "en": "In his words" },
-      "quote": { "fr": "Chaque vidéo est une histoire qui mérite d'être bien racontée. Je mets tout mon cœur et mon matériel au service de vos idées.", "en": "Every video is a story worth telling well. I put my heart and my gear behind your ideas." },
+      "eyebrow": {
+        "fr": "Dans ses mots",
+        "en": "In his words"
+      },
+      "quote": {
+        "fr": "Chaque vidéo est une histoire qui mérite d'être bien racontée. Je mets tout mon cœur et mon matériel au service de vos idées.",
+        "en": "Every video is a story worth telling well. I put my heart and my gear behind your ideas."
+      },
       "author": "Possible Vidéographie",
-      "authorRole": { "fr": "Vidéaste • Cadreur • Réalisateur", "en": "Videographer • Camera Operator • Director" },
+      "authorRole": {
+        "fr": "Vidéaste • Cadreur • Réalisateur",
+        "en": "Videographer • Camera Operator • Director"
+      },
       "photoMain": "quote-main.jpg",
       "photoInset": "quote-inset.jpg",
-      "photoAlt": { "fr": "Le vidéaste de Possible Vidéographie lors d'une prestation événementielle", "en": "Possible Vidéographie's videographer working an event" }
+      "photoAlt": {
+        "fr": "Le vidéaste de Possible Vidéographie lors d'une prestation événementielle",
+        "en": "Possible Vidéographie's videographer working an event"
+      }
     },
-
     "pricing": {
       "enabled": true,
-      "eyebrow": { "fr": "Tarifs", "en": "Pricing" },
-      "title": { "fr": "Un tarif qui s'adapte à votre projet", "en": "A rate that fits your project" },
-      "lede": { "fr": "Chaque projet est unique : voici un point de départ, à affiner ensemble selon vos besoins.", "en": "Every project is unique: here's a starting point, to refine together based on your needs." },
-      "priceLabel": { "fr": "À partir de", "en": "Starting at" },
+      "eyebrow": {
+        "fr": "Tarifs",
+        "en": "Pricing"
+      },
+      "title": {
+        "fr": "Un tarif qui s'adapte à votre projet",
+        "en": "A rate that fits your project"
+      },
+      "lede": {
+        "fr": "Chaque projet est unique : voici un point de départ, à affiner ensemble selon vos besoins.",
+        "en": "Every project is unique: here's a starting point, to refine together based on your needs."
+      },
+      "priceLabel": {
+        "fr": "À partir de",
+        "en": "Starting at"
+      },
       "basePriceXOF": 15000,
-      "fx": { "EUR": 0.0015245, "USD": 0.0017361 },
-      "priceNote": { "fr": "Le reste est à discuter directement avec l'un de nos contacts, selon la nature, la durée et les besoins spécifiques de votre projet.", "en": "The rest is discussed directly with one of our contacts, depending on the nature, length and specific needs of your project." },
-      "fxNote": { "fr": "Conversion indicative, à titre informatif — le tarif final est toujours confirmé en FCFA.", "en": "Indicative conversion, for information only — the final price is always confirmed in FCFA." },
-      "ctaLabel": { "fr": "Discuter de mon projet", "en": "Discuss my project" },
+      "fx": {
+        "EUR": 0.0015245,
+        "USD": 0.0017361
+      },
+      "priceNote": {
+        "fr": "Le reste est à discuter directement avec l'un de nos contacts, selon la nature, la durée et les besoins spécifiques de votre projet.",
+        "en": "The rest is discussed directly with one of our contacts, depending on the nature, length and specific needs of your project."
+      },
+      "fxNote": {
+        "fr": "Conversion indicative, à titre informatif — le tarif final est toujours confirmé en FCFA.",
+        "en": "Indicative conversion, for information only — the final price is always confirmed in FCFA."
+      },
+      "ctaLabel": {
+        "fr": "Discuter de mon projet",
+        "en": "Discuss my project"
+      },
       "bullets": [
-        { "id": "b1", "enabled": true, "title": { "fr": "Devis personnalisé", "en": "Custom quote" }, "desc": { "fr": "Le tarif final dépend du format, de la durée et du lieu de tournage.", "en": "The final rate depends on the format, length and filming location." } },
-        { "id": "b2", "enabled": true, "title": { "fr": "Réponse rapide", "en": "Fast reply" }, "desc": { "fr": "Contactez-moi sur WhatsApp pour une réponse sous 24h.", "en": "Message me on WhatsApp for a reply within 24h." } },
-        { "id": "b3", "enabled": true, "title": { "fr": "Livraison soignée", "en": "Careful delivery" }, "desc": { "fr": "Fichiers livrés dans le format adapté à votre usage (réseaux sociaux, projection, archive).", "en": "Files delivered in the format suited to your use (social media, screening, archive)." } }
+        {
+          "id": "b1",
+          "enabled": true,
+          "title": {
+            "fr": "Devis personnalisé",
+            "en": "Custom quote"
+          },
+          "desc": {
+            "fr": "Le tarif final dépend du format, de la durée et du lieu de tournage.",
+            "en": "The final rate depends on the format, length and filming location."
+          }
+        },
+        {
+          "id": "b2",
+          "enabled": true,
+          "title": {
+            "fr": "Réponse rapide",
+            "en": "Fast reply"
+          },
+          "desc": {
+            "fr": "Contactez-moi sur WhatsApp pour une réponse sous 24h.",
+            "en": "Message me on WhatsApp for a reply within 24h."
+          }
+        },
+        {
+          "id": "b3",
+          "enabled": true,
+          "title": {
+            "fr": "Livraison soignée",
+            "en": "Careful delivery"
+          },
+          "desc": {
+            "fr": "Fichiers livrés dans le format adapté à votre usage (réseaux sociaux, projection, archive).",
+            "en": "Files delivered in the format suited to your use (social media, screening, archive)."
+          }
+        }
       ]
     },
-
     "contact": {
       "enabled": true,
-      "eyebrow": { "fr": "Contact", "en": "Contact" },
-      "title": { "fr": "Un projet en tête ? Parlons-en.", "en": "Got a project in mind? Let's talk." },
-      "lede": { "fr": "Choisissez le canal qui vous convient le mieux.", "en": "Choose whichever channel works best for you." },
-      "whatsappTitle": { "fr": "WhatsApp", "en": "WhatsApp" },
-      "whatsappDesc": { "fr": "Réponse la plus rapide", "en": "Fastest response" },
-      "callTitle": { "fr": "Appel direct", "en": "Direct call" },
-      "callDesc": { "fr": "Disponible pour en discuter de vive voix", "en": "Available to talk it through" },
-      "emailTitle": { "fr": "Email", "en": "Email" },
-      "emailDesc": { "fr": "Pour les demandes détaillées", "en": "For detailed requests" },
-      "socialsTitle": { "fr": "Suivez mon travail", "en": "Follow my work" }
+      "eyebrow": {
+        "fr": "Contact",
+        "en": "Contact"
+      },
+      "title": {
+        "fr": "Un projet en tête ? Parlons-en.",
+        "en": "Got a project in mind? Let's talk."
+      },
+      "lede": {
+        "fr": "Choisissez le canal qui vous convient le mieux.",
+        "en": "Choose whichever channel works best for you."
+      },
+      "whatsappTitle": {
+        "fr": "WhatsApp",
+        "en": "WhatsApp"
+      },
+      "whatsappDesc": {
+        "fr": "Réponse la plus rapide",
+        "en": "Fastest response"
+      },
+      "callTitle": {
+        "fr": "Appel direct",
+        "en": "Direct call"
+      },
+      "callDesc": {
+        "fr": "Disponible pour en discuter de vive voix",
+        "en": "Available to talk it through"
+      },
+      "emailTitle": {
+        "fr": "Email",
+        "en": "Email"
+      },
+      "emailDesc": {
+        "fr": "Pour les demandes détaillées",
+        "en": "For detailed requests"
+      },
+      "socialsTitle": {
+        "fr": "Suivez mon travail",
+        "en": "Follow my work"
+      }
     }
   },
-
   "footer": {
-    "tagline": { "fr": "Vidéaste • Cadreur • Photographe • Monteur • Réalisateur basé au Bénin.", "en": "Videographer • Camera Operator • Photographer • Editor • Director based in Benin." },
-    "navTitle": { "fr": "Navigation", "en": "Navigation" },
-    "contactTitle": { "fr": "Contact", "en": "Contact" },
-    "followTitle": { "fr": "Suivez-moi", "en": "Follow me" },
-    "rights": { "fr": "Tous droits réservés.", "en": "All rights reserved." }
+    "tagline": {
+      "fr": "Vidéaste • Cadreur • Photographe • Monteur • Réalisateur basé au Bénin.",
+      "en": "Videographer • Camera Operator • Photographer • Editor • Director based in Benin."
+    },
+    "navTitle": {
+      "fr": "Navigation",
+      "en": "Navigation"
+    },
+    "contactTitle": {
+      "fr": "Contact",
+      "en": "Contact"
+    },
+    "followTitle": {
+      "fr": "Suivez-moi",
+      "en": "Follow me"
+    },
+    "rights": {
+      "fr": "Tous droits réservés.",
+      "en": "All rights reserved."
+    }
   },
-
-  "customBlocks": []
+  "customBlocks": [
+    {
+      "id": "block-conditions-generales",
+      "enabled": true,
+      "title": {
+        "fr": "Conditions Générales",
+        "en": "General Terms"
+      },
+      "text": {
+        "fr": "Le tarif minimum pour une vidéo simple et de courte durée est de 15 000 FCFA. Avant toute prise de rendez-vous impliquant un déplacement, merci de bien décrire et d'expliquer votre projet : cela permet d'évaluer avec précision le temps nécessaire et le tarif adapté à votre demande.",
+        "en": "The minimum rate for a simple, short-form video is 15,000 FCFA. Before any appointment involving travel, please clearly describe and explain your project — this allows for an accurate assessment of the time needed and the right rate for your request."
+      },
+      "image": "",
+      "imageAlt": {
+        "fr": "",
+        "en": ""
+      },
+      "buttonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "buttonHref": "",
+      "showContactButtons": false
+    },
+    {
+      "id": "block-contrats-partenariats",
+      "enabled": true,
+      "title": {
+        "fr": "Contrats & Partenariats",
+        "en": "Contracts & Partnerships"
+      },
+      "text": {
+        "fr": "Vous représentez une entreprise, une agence ou une organisation ? Je suis disponible pour des contrats réguliers, des partenariats de longue durée ou des projets de sponsoring. Discutons de vos besoins.",
+        "en": "Do you represent a company, agency, or organization? I'm available for recurring contracts, long-term partnerships, or sponsorship projects. Let's discuss your needs."
+      },
+      "image": "",
+      "imageAlt": {
+        "fr": "",
+        "en": ""
+      },
+      "buttonLabel": {
+        "fr": "",
+        "en": ""
+      },
+      "buttonHref": "",
+      "showContactButtons": true
+    }
+  ]
 }
