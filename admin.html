@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Possible Vidéographie (local)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<style>
+/* ====== style.css (styles du site, réutilisés par l'admin : boutons, couleurs...) ====== */
+/* ============================================================================
+   POSSIBLE VIDÉOGRAPHIE — style.css
+   Design system : Bleu / Or (jaune) / Blanc — thème clair & sombre.
+   Signature visuelle : cadre "viseur de caméra" (coins de mise au point) qui
+   rappelle le viseur du logo et le métier de cadreur.
+   ============================================================================ */
+
+/* ----------------------------- 1. RESET DE BASE ---------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+/* ----------------------------- 2. DESIGN TOKENS ---------------------------- */
+:root {
+  /* Palette de marque — Bleu / Or / Blanc (6 teintes nommées) */
+  --navy:        #0A1B3D;
+  --blue-deep:   #0A2A6B;
+  --blue:        #1656D6;
+  --blue-light:  #4F86F2;
+  --gold:        #F4B740;
+  --gold-bright: #FFD866;
+  --white:       #FFFFFF;
+  --paper:       #F7F9FC;
+
+  /* Polices — piles système uniquement : zéro dépendance réseau,
+     fonctionnement garanti même hors-ligne dès le tout premier chargement. */
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body:    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+
+  /* Rythme / mise en page */
+  --container: 1320px;
+  --header-h: 78px;
+  /* Zone sûre iOS (encoche / Dynamic Island / barre de statut). Vaut 0 sur
+     desktop et dans Safari en mode navigateur classique ; ne devient non
+     nulle qu'une fois le site INSTALLÉ sur l'écran d'accueil iOS (à cause
+     de apple-mobile-web-app-status-bar-style=black-translucent, qui fait
+     passer le contenu de la page SOUS la barre de statut). */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --header-total-h: calc(var(--header-h) + var(--safe-top));
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --gap: clamp(1.25rem, 3vw, 2.5rem);
+  --section-pad: clamp(4rem, 9vw, 7.5rem);
+
+  --ease: cubic-bezier(.22,.9,.35,1);
+  --shadow-sm: 0 2px 10px rgba(10,27,61,.08);
+  --shadow-md: 0 10px 30px rgba(10,27,61,.14);
+  --shadow-gold: 0 8px 24px rgba(244,183,64,.35);
+}
+
+/* Thème clair (par défaut) */
+:root, [data-theme="light"] {
+  --bg: var(--paper);
+  --bg-elevated: var(--white);
+  --bg-alt: #EEF2FA;
+  --text: var(--navy);
+  --text-soft: #4A5674;
+  --border: rgba(10,27,61,.10);
+  --header-bg: rgba(247,249,252,.78);
+  --header-border: rgba(10,27,61,.08);
+  --card-shadow: var(--shadow-sm);
+  --hero-grad: linear-gradient(160deg, var(--navy) 0%, var(--blue-deep) 46%, var(--blue) 100%);
+}
+
+/* Thème sombre */
+[data-theme="dark"] {
+  --bg: #071531;
+  --bg-elevated: #0D2456;
+  --bg-alt: #0A1E49;
+  --text: #F5F8FF;
+  --text-soft: #ABBBE3;
+  --border: rgba(255,255,255,.12);
+  --header-bg: rgba(7,21,49,.70);
+  --header-border: rgba(255,255,255,.08);
+  --card-shadow: 0 10px 30px rgba(0,0,0,.35);
+  --hero-grad: linear-gradient(160deg, #050F24 0%, var(--blue-deep) 55%, var(--blue) 120%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+  overflow-x: hidden;
+}
+main { flex: 1 0 auto; padding-top: var(--header-total-h); }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+
+/* ----------------------------- 3. TYPOGRAPHIE ------------------------------ */
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; color: var(--text); }
+h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+p { color: var(--text-soft); }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 62ch; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: var(--font-mono); font-size: .78rem; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: .9rem;
+}
+.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(244,183,64,.6); animation: pulse-dot 1.8s var(--ease) infinite; flex-shrink:0; display: inline-block; }
+[data-theme="light"] .eyebrow { color: var(--blue); }
+[data-theme="light"] .eyebrow .rec-dot { background: var(--blue); }
+
+.section-head { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.section-head.center { margin-inline: auto; text-align: center; }
+.custom-block-contact-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.6rem; }
+
+@keyframes pulse-dot {
+  0%   { box-shadow: 0 0 0 0 rgba(244,183,64,.55); }
+  70%  { box-shadow: 0 0 0 9px rgba(244,183,64,0); }
+  100% { box-shadow: 0 0 0 0 rgba(244,183,64,0); }
+}
+
+/* ----------------------------- 4. BOUTONS ---------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: .95rem 1.7rem; border-radius: 999px; font-weight: 700; font-size: .96rem;
+  white-space: nowrap; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease);
+  border: 1.5px solid transparent;
+}
+.btn svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-gold { background: var(--gold); color: var(--navy); box-shadow: var(--shadow-gold); }
+.btn-gold:hover { background: var(--gold-bright); }
+
+.btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-whatsapp { background: #25D366; color: #06210F; }
+.btn-whatsapp:hover { background: #2fe379; }
+
+.btn-block { width: 100%; }
+.btn-sm { padding: .65rem 1.15rem; font-size: .85rem; }
+
+/* ----------------------------- 5. EN-TÊTE (FIXE) ---------------------------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--header-total-h);
+  padding-top: var(--safe-top);
+  display: flex; align-items: center;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--header-border);
+  transition: height .3s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease);
+}
+.site-header.is-scrolled { height: calc(var(--header-total-h) - 14px); box-shadow: var(--shadow-sm); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; }
+
+.brand { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
+.brand-badge {
+  background: var(--white); border-radius: 12px; padding: 6px 10px;
+  box-shadow: var(--shadow-sm); display: flex; align-items: center; line-height: 0;
+}
+.brand-badge img { height: 30px; width: auto; }
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: -.01em; display: none; }
+
+.main-nav { display: none; }
+.main-nav ul { display: flex; align-items: center; gap: clamp(1.2rem, 2vw, 2rem); }
+.main-nav a {
+  font-size: .95rem; font-weight: 600; color: var(--text); position: relative; padding: .3rem 0;
+}
+.main-nav a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 2px; background: var(--gold);
+  transition: right .3s var(--ease);
+}
+.main-nav a:hover::after, .main-nav a.is-active::after { right: 0; }
+
+.header-controls { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
+
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: var(--text); transition: background-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+}
+.icon-btn:hover { background: var(--bg-alt); transform: translateY(-1px); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+.lang-switch { display: flex; align-items: center; gap: 2px; background: var(--bg-alt); border-radius: 999px; padding: 3px; }
+.lang-switch button {
+  width: 34px; height: 34px; border-radius: 50%; font-size: 1.05rem; display: flex; align-items: center; justify-content: center;
+  opacity: .45; transition: opacity .2s var(--ease), background-color .2s var(--ease);
+}
+.lang-switch button.is-active { opacity: 1; background: var(--bg-elevated); box-shadow: var(--shadow-sm); }
+
+.theme-toggle svg { position: absolute; transition: opacity .25s var(--ease), transform .4s var(--ease); }
+.theme-toggle { position: relative; }
+.theme-toggle .icon-sun { opacity: 0; transform: rotate(-60deg) scale(.5); }
+.theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(60deg) scale(.5); }
+
+.install-btn { display: none; }
+
+.hamburger { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+.hamburger span, .hamburger span::before, .hamburger span::after {
+  content: ""; position: absolute; width: 19px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease), opacity .3s var(--ease);
+}
+.hamburger span::before { transform: translateY(-6px); }
+.hamburger span::after { transform: translateY(6px); }
+.hamburger.is-open span { background: transparent; }
+.hamburger.is-open span::before { transform: translateY(0) rotate(45deg); }
+.hamburger.is-open span::after { transform: translateY(0) rotate(-45deg); }
+
+/* Menu mobile (drawer) */
+.mobile-drawer {
+  position: fixed; inset: var(--header-total-h) 0 0 0; z-index: 999;
+  background: var(--bg); transform: translateX(100%); transition: transform .35s var(--ease);
+  overflow-y: auto; padding: 2rem clamp(1.25rem, 6vw, 3rem);
+}
+.mobile-drawer.is-open { transform: translateX(0); }
+.mobile-drawer ul { display: flex; flex-direction: column; gap: 1.6rem; margin-bottom: 2.5rem; }
+.mobile-drawer a { font-size: 1.6rem; font-weight: 800; font-family: var(--font-display); }
+.mobile-drawer .socials-row { margin-top: 1rem; }
+
+/* ----------------------------- 6. CADRE "VISEUR" (SIGNATURE) --------------- */
+.vf-frame { position: relative; }
+.vf-frame::before, .vf-frame::after,
+.vf-frame .vf-c { position: absolute; width: 22px; height: 22px; pointer-events: none; z-index: 3; }
+.vf-frame .vf-c { border: 2.5px solid var(--gold); opacity: 0; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.vf-frame .vf-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; transform: translate(6px,6px); }
+.vf-frame .vf-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; transform: translate(-6px,6px); }
+.vf-frame .vf-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; transform: translate(6px,-6px); }
+.vf-frame .vf-br { bottom: 10px; right: 10px; border-left: none; border-top: none; transform: translate(-6px,-6px); }
+.vf-frame:hover .vf-c, .vf-frame.is-focused .vf-c { opacity: 1; transform: translate(0,0); }
+
+/* ----------------------------- 7. HERO -------------------------------------- */
+.hero {
+  position: relative; min-height: calc(100svh - var(--header-total-h)); display: flex; align-items: center;
+  background: var(--hero-grad); color: #fff; overflow: hidden; padding-block: clamp(3rem, 8vw, 5rem);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 64px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 90%);
+}
+.hero::after {
+  content: ""; position: absolute; inset: -20% -10%; pointer-events: none; opacity: .55;
+  background: radial-gradient(circle at 78% 22%, rgba(244,183,64,.28), transparent 45%),
+              radial-gradient(circle at 15% 82%, rgba(79,134,242,.35), transparent 45%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-2%, 2%) scale(1.06); } }
+
+.hero-inner { position: relative; z-index: 2; max-width: 880px; }
+.hero-tagline { font-size: clamp(1.3rem, 2.6vw, 1.6rem); color: var(--gold-bright); font-weight: 600; margin-top: 1.4rem; max-width: 46ch; }
+.hero-lede { color: rgba(255,255,255,.82); margin-top: 1.1rem; max-width: 54ch; font-size: 1.05rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.4rem; }
+
+.hero-frame { position: absolute; inset: clamp(14px,3vw,34px); border: none; z-index: 2; pointer-events: none; }
+.hero-frame .vf-c { opacity: .9; width: 34px; height: 34px; transform: none !important; }
+
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  color: rgba(255,255,255,.65); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+}
+.scroll-cue .line { width: 1px; height: 34px; background: linear-gradient(var(--gold), transparent); animation: scrollcue 1.8s ease-in-out infinite; }
+@keyframes scrollcue { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+
+/* ----------------------------- 8. SPÉCIALITÉS PILLS ------------------------ */
+.specialties { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+.specialty-pill {
+  font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em; padding: .5rem 1rem;
+  border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: #fff; background: rgba(255,255,255,.06);
+}
+
+/* ----------------------------- 9. SECTIONS GÉNÉRIQUES ----------------------- */
+.section { padding-block: var(--section-pad); }
+.section-alt { background: var(--bg-alt); }
+
+/* ----------------------------- 10. FILTRES PORTFOLIO ------------------------ */
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
+.filter-btn {
+  padding: .6rem 1.3rem; border-radius: 999px; border: 1.5px solid var(--border); font-weight: 600; font-size: .88rem;
+  color: var(--text-soft); transition: all .25s var(--ease);
+}
+.filter-btn:hover { border-color: var(--gold); color: var(--text); }
+.filter-btn.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+[data-theme="dark"] .filter-btn.is-active { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+.portfolio-grid { columns: 1; column-gap: var(--gap); }
+@media (min-width: 640px)  { .portfolio-grid { columns: 2; } }
+@media (min-width: 1024px) { .portfolio-grid { columns: 3; } }
+@media (min-width: 1600px) { .portfolio-grid { columns: 4; } }
+
+.portfolio-card {
+  break-inside: avoid; margin-bottom: var(--gap); border-radius: var(--radius-md); overflow: hidden;
+  background: var(--bg-elevated); box-shadow: var(--card-shadow); transition: transform .001ms;
+  opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+.portfolio-card.is-visible { opacity: 1; transform: translateY(0); }
+.portfolio-card.is-hidden-filter { display: none; }
+
+.pc-media { position: relative; width: 100%; background: var(--navy); overflow: hidden; cursor: pointer; }
+.pc-media.ratio-vertical { aspect-ratio: 9 / 16; }
+.pc-media.ratio-horizontal { aspect-ratio: 16 / 9; }
+.pc-media.ratio-square { aspect-ratio: 4 / 5; }
+.pc-media video, .pc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.portfolio-card:hover .pc-media video, .portfolio-card:hover .pc-media img { transform: scale(1.045); }
+
+.pc-play {
+  position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(10,27,61,.55); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+  color: #fff; transition: background-color .25s var(--ease), transform .25s var(--ease); z-index: 2;
+}
+.pc-play svg { width: 20px; height: 20px; margin-left: 3px; }
+.portfolio-card:hover .pc-play { background: var(--gold); color: var(--navy); transform: scale(1.08); }
+.pc-media[data-playing="true"] .pc-play { opacity: 0; pointer-events: none; }
+
+.pc-tag {
+  position: absolute; top: 14px; left: 14px; z-index: 2; font-family: var(--font-mono); font-size: .68rem;
+  letter-spacing: .08em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 999px;
+  background: rgba(10,27,61,.6); color: var(--gold-bright); backdrop-filter: blur(4px);
+}
+.pc-body { padding: 1.1rem 1.25rem 1.3rem; }
+.pc-body h3 { margin-bottom: .35rem; }
+.pc-body p { font-size: .9rem; }
+.pc-social-links { display: flex; gap: .5rem; margin-top: .9rem; }
+.pc-social-links a {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  color: var(--text-soft); transition: all .2s var(--ease);
+}
+.pc-social-links a:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.pc-social-links svg { width: 15px; height: 15px; }
+
+/* ----------------------------- 11. SECTION TIKTOK --------------------------- */
+.tiktok-section { position: relative; background: var(--hero-grad); color: #fff; overflow: hidden; }
+.tiktok-section::after {
+  content:""; position:absolute; inset:-10%; opacity:.4; pointer-events:none;
+  background: radial-gradient(circle at 85% 15%, rgba(244,183,64,.25), transparent 45%);
+}
+.tiktok-grid { position: relative; z-index: 1; display: grid; gap: clamp(2rem, 5vw, 3.5rem); grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 960px) { .tiktok-grid { grid-template-columns: 1.05fr .95fr; } }
+
+.tiktok-copy .eyebrow { color: var(--gold-bright); }
+.tiktok-copy p { color: rgba(255,255,255,.78); }
+.tiktok-cta { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.btn-tiktok {
+  background: #fff; color: #000; position: relative; overflow: hidden; isolation: isolate;
+}
+.btn-tiktok::before {
+  content:""; position:absolute; inset:-2px; z-index:-1; border-radius: inherit;
+  background: conic-gradient(from 0deg, #25F4EE, #FE2C55, #25F4EE);
+  animation: spin 3.2s linear infinite; opacity: 0; transition: opacity .3s var(--ease);
+}
+.btn-tiktok:hover::before { opacity: 1; }
+.btn-tiktok span.pulse-ring { position: absolute; inset: 0; border-radius: 999px; border: 2px solid #fff; animation: ring 1.8s var(--ease) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ring { 0% { opacity:.7; transform: scale(1);} 100% { opacity:0; transform: scale(1.35);} }
+
+.tiktok-embed-wrap {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-lg);
+  padding: 1rem; min-height: 420px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px);
+}
+.tiktok-embed-wrap .tiktok-embed { margin: 0 auto; }
+.tiktok-fallback { text-align: center; padding: 2rem 1rem; color: rgba(255,255,255,.75); }
+.tiktok-fallback .btn { margin-top: 1.25rem; }
+
+/* ----------------------------- 12. À PROPOS --------------------------------- */
+.about-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 4vw, 2.5rem); }
+@media (min-width: 860px) { .about-grid { grid-template-columns: .95fr 1.15fr; align-items: start; } }
+
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.1rem; }
+.skill-card {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 1.6rem 1.4rem; box-shadow: var(--card-shadow); transition: transform .3s var(--ease), border-color .3s var(--ease);
+}
+.skill-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.skill-icon {
+  width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep)); color: #fff; margin-bottom: 1rem;
+}
+.skill-icon svg { width: 22px; height: 22px; }
+.skill-card h3 { font-size: 1.05rem; margin-bottom: .35rem; }
+.skill-card p { font-size: .88rem; }
+
+.about-quote {
+  border-left: 3px solid var(--gold); padding-left: 1.4rem; font-size: clamp(1.15rem,2vw,1.4rem);
+  font-weight: 600; color: var(--text); margin-top: 2rem; font-style: italic;
+}
+
+/* ----------------------------- 13. TARIFS ----------------------------------- */
+.pricing-wrap { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem,4vw,2.5rem); align-items: stretch; }
+@media (min-width: 900px) { .pricing-wrap { grid-template-columns: 1fr 1fr; } }
+
+.price-card {
+  background: var(--hero-grad); color: #fff; border-radius: var(--radius-lg); padding: clamp(2rem,4vw,2.8rem);
+  position: relative; overflow: hidden; box-shadow: var(--shadow-md);
+}
+.price-card::before {
+  content:""; position:absolute; top:0; left:0; bottom:0; width:5px; background: var(--gold);
+}
+.currency-switch { display: inline-flex; gap: .3rem; background: rgba(255,255,255,.08); padding: .3rem; border-radius: 999px; margin-bottom: 1.6rem; }
+.currency-switch button {
+  padding: .5rem 1.05rem; border-radius: 999px; font-family: var(--font-mono); font-size: .82rem; font-weight: 600;
+  color: rgba(255,255,255,.6); transition: all .25s var(--ease);
+}
+.currency-switch button.is-active { background: var(--gold); color: var(--navy); }
+
+.price-figure-row { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.price-label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; color: var(--gold-bright); }
+.price-figure { font-family: var(--font-mono); font-weight: 700; font-size: clamp(2.6rem, 6vw, 3.6rem); letter-spacing: -0.01em; }
+.price-note { margin-top: 1.4rem; color: rgba(255,255,255,.78); font-size: .95rem; max-width: 42ch; }
+.price-fx-note { margin-top: .6rem; font-size: .76rem; color: rgba(255,255,255,.5); }
+.price-card .btn { margin-top: 2rem; }
+
+.pricing-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.pricing-list li {
+  display: flex; gap: .9rem; align-items: flex-start; background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 1.1rem 1.25rem; box-shadow: var(--card-shadow);
+}
+.pricing-list svg { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; margin-top: .15rem; }
+.pricing-list strong { color: var(--text); display:block; margin-bottom:.2rem; font-size: .96rem; }
+.pricing-list span { font-size: .87rem; color: var(--text-soft); }
+
+/* ----------------------------- 14. CONTACT ---------------------------------- */
+.contact-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+@media (min-width: 720px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.contact-card {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 1.8rem 1.5rem; text-align: center; box-shadow: var(--card-shadow); transition: transform .3s var(--ease), border-color .3s var(--ease);
+}
+.contact-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.contact-icon {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 1.1rem; display: flex; align-items: center; justify-content: center;
+  background: var(--bg-alt); color: var(--blue);
+}
+.contact-icon svg { width: 24px; height: 24px; }
+.contact-card h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+.contact-card p { font-size: .88rem; margin-bottom: 1.1rem; word-break: break-word; }
+
+.socials-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+.social-btn {
+  position: relative; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; transition: transform .25s var(--ease); flex-shrink: 0;
+}
+.social-btn svg { width: 22px; height: 22px; position: relative; z-index: 2; }
+.social-btn:hover { transform: translateY(-4px) scale(1.05); }
+.social-btn .pulse-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; animation: ring 2.2s var(--ease) infinite; opacity: .7; }
+.social-btn.whatsapp { background: #25D366; }
+.social-btn.instagram { background: radial-gradient(circle at 30% 110%, #ffdb73 0%, #fdb31d 15%, #fc4b57 45%, #d61a8a 75%, #833ab4 100%); }
+.social-btn.tiktok { background: #010101; }
+.social-btn.snapchat { background: #FFFC00; color: #111; }
+.social-btn.phone { background: var(--blue); }
+.social-btn.email { background: var(--navy); }
+
+/* ----------------------------- 15. PIED DE PAGE ----------------------------- */
+.site-footer { background: var(--navy); color: rgba(255,255,255,.75); padding-block: 3.5rem 2rem; margin-top: auto; }
+[data-theme="dark"] .site-footer { background: #050F24; }
+.footer-top { display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: space-between; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+.footer-brand { max-width: 340px; }
+.footer-brand p { color: rgba(255,255,255,.62); font-size: .92rem; margin-top: 1rem; }
+.footer-cols { display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 6vw, 5rem); }
+.footer-col h4 { font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; font-family: var(--font-mono); }
+.footer-col ul { display: flex; flex-direction: column; gap: .7rem; }
+.footer-col a { font-size: .92rem; color: rgba(255,255,255,.72); transition: color .2s var(--ease); }
+.footer-col a:hover { color: var(--gold-bright); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; padding-top: 1.8rem; font-size: .82rem; color: rgba(255,255,255,.55); }
+.footer-bottom a { color: var(--gold-bright); font-weight: 700; }
+
+/* ----------------------------- 16. INSTALL / TOASTS ------------------------- */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%); z-index: 1200;
+  background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow-md);
+  border-radius: var(--radius-md); padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; max-width: min(92vw, 420px);
+  transition: transform .4s var(--ease);
+}
+.toast.is-visible { transform: translate(-50%, 0); }
+.toast p { font-size: .88rem; color: var(--text); }
+.toast-actions { display: flex; gap: .5rem; flex-shrink: 0; }
+
+.ios-tip { display: flex; flex-direction: column; gap: .5rem; font-size: .82rem; }
+.ios-tip .share-glyph { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1.4px solid var(--text); border-radius: 5px; }
+
+/* ----------------------------- 17. SKIP LINK / A11Y ------------------------- */
+.skip-link {
+  position: fixed; top: -60px; left: 12px; z-index: 2000; background: var(--gold); color: var(--navy);
+  padding: .8rem 1.2rem; border-radius: var(--radius-sm); font-weight: 700; transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+/* ----------------------------- 18. RÉVÉLATIONS AU DÉFILEMENT ---------------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ----------------------------- 18b. CORRECTIF [hidden] ---------------------- */
+/* Garantit que l'attribut hidden (piloté par data.json / app.js) l'emporte
+   toujours, même sur des éléments dont une classe définit "display". */
+[hidden] { display: none !important; }
+
+/* Ancre de défilement : la section ne doit pas se cacher sous l'en-tête fixe */
+main > section, .hero { scroll-margin-top: var(--header-total-h); }
+
+.install-btn { display: none; }
+.header-controls .install-btn { display: none; }
+.mobile-drawer .install-btn { display: inline-flex; }
+@media (min-width: 1024px) { .header-controls .install-btn { display: inline-flex; } }
+
+/* ----------------------------- 20. ÉCRAN DE CHARGEMENT ---------------------- */
+.app-loader {
+  position: fixed; inset: 0; z-index: 3000; background: var(--hero-grad, linear-gradient(160deg,#0A1B3D,#1656D6));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem;
+  transition: opacity .5s var(--ease), visibility .5s var(--ease);
+}
+.app-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.app-loader-logo { height: 54px; width: auto; animation: loaderPulse 1.6s ease-in-out infinite; }
+.app-loader-spinner {
+  width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: var(--gold);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes loaderPulse { 0%,100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1); } }
+
+/* ----------------------------- 21. BANDEAUX DE STATUT ----------------------- */
+.status-stack { position: fixed; top: var(--header-total-h); left: 0; right: 0; z-index: 1100; }
+.status-banner {
+  text-align: center; font-size: .82rem; font-weight: 600; padding: .6rem 1rem;
+  max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s var(--ease), opacity .3s var(--ease), padding .35s var(--ease);
+}
+.status-banner.is-visible { max-height: 60px; opacity: 1; padding: .6rem 1rem; }
+.offline-banner { background: var(--navy); color: #fff; }
+.preview-banner { background: var(--gold); color: var(--navy); display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.preview-banner:not([hidden]) { max-height: 60px; opacity: 1; }
+.preview-exit { text-decoration: underline; font-weight: 700; }
+
+/* ----------------------------- 22. HERO — PHOTO ------------------------------ */
+.hero-inner { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+@media (min-width: 960px) { .hero-inner { grid-template-columns: 1.08fr .92fr; } }
+
+.hero-photo-wrap { display: flex; justify-content: center; }
+.hero-photo {
+  position: relative; width: 100%; max-width: 440px; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); aspect-ratio: 4 / 5;
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo-tag {
+  position: absolute; left: 16px; bottom: 16px; z-index: 3; display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(10,27,61,.68); backdrop-filter: blur(6px); color: #fff; font-family: var(--font-mono);
+  font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .5rem .8rem; border-radius: 999px;
+}
+.hero-photo-tag .rec-dot { background: var(--gold); }
+
+/* ----------------------------- 23. À PROPOS — MOSAÏQUE PHOTOS --------------- */
+.about-photos { position: relative; max-width: 420px; margin: 0 auto clamp(2rem, 4vw, 0px); }
+.about-photo-main { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.about-photo-inset-wrap {
+  position: absolute; width: 38%; aspect-ratio: 1/1; right: -6%; bottom: -8%; border: 5px solid var(--bg);
+  border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md);
+}
+.about-photo-inset { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 860px) { .about-photos { margin-bottom: 0; } }
+
+/* ----------------------------- 24. CITATION ---------------------------------- */
+.quote-block { display: grid; grid-template-columns: 1fr; gap: clamp(2rem,5vw,3.5rem); align-items: center; }
+@media (min-width: 860px) { .quote-block { grid-template-columns: .85fr 1.15fr; } }
+.quote-photos { position: relative; max-width: 340px; margin: 0 auto; }
+.quote-photo-main { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.quote-photo-inset-wrap {
+  position: absolute; width: 42%; aspect-ratio: 1/1; left: -8%; bottom: -8%; border: 5px solid var(--bg);
+  border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md);
+}
+.quote-photo-inset { width: 100%; height: 100%; object-fit: cover; }
+.quote-copy blockquote {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.35;
+  color: var(--text); margin: .9rem 0 1.4rem; position: relative; padding-left: 1.4rem; border-left: 4px solid var(--gold);
+}
+.quote-attribution strong { display: block; font-size: 1rem; }
+.quote-attribution span { display: block; font-size: .85rem; color: var(--text-soft); margin-top: .15rem; }
+
+/* ----------------------------- 25. CONTACT — RÉSEAUX ------------------------- */
+.contact-socials { margin-top: clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+.social-btn-sm { width: 40px; height: 40px; }
+.social-btn-sm svg { width: 17px; height: 17px; }
+
+/* ----------------------------- 26. MODALE iOS -------------------------------- */
+.ios-modal {
+  position: fixed; inset: 0; z-index: 1300; background: rgba(5,10,25,.6); display: flex; align-items: flex-end;
+  justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
+}
+.ios-modal.is-visible { opacity: 1; pointer-events: auto; }
+.ios-modal-card {
+  background: var(--bg-elevated); color: var(--text); width: 100%; max-width: 420px; border-radius: 20px 20px 0 0;
+  padding: 1.8rem 1.6rem 2.2rem; transform: translateY(20px); transition: transform .3s var(--ease);
+}
+.ios-modal.is-visible .ios-modal-card { transform: translateY(0); }
+@media (min-width: 640px) {
+  .ios-modal { align-items: center; }
+  .ios-modal-card { border-radius: var(--radius-lg); }
+}
+
+/* ------------------------- 26bis. LIGHTBOX MÉDIA (portfolio) ---------------- */
+.media-lightbox {
+  position: fixed; inset: 0; z-index: 1450; background: rgba(5,10,25,.94);
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--safe-top) + 4vh) 4vw 4vh;
+  opacity: 0; pointer-events: none; transition: opacity .25s var(--ease);
+}
+.media-lightbox.is-visible { opacity: 1; pointer-events: auto; }
+.media-lightbox-stage { max-width: min(92vw, 920px); width: 100%; max-height: 100%; }
+.media-lightbox-stage video, .media-lightbox-stage img {
+  display: block; width: 100%; max-height: calc(100svh - var(--safe-top) - 8vh);
+  object-fit: contain; border-radius: var(--radius-sm); background: #000; margin: 0 auto;
+}
+.media-lightbox-close {
+  position: fixed; top: calc(var(--safe-top) + 14px); right: 14px; z-index: 1451;
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,.14); color: #fff; font-size: 1.1rem; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background-color .2s var(--ease);
+}
+.media-lightbox-close:hover { background: rgba(255,255,255,.26); }
+
+/* ----------------------------- 19. RESPONSIVE : PALIERS DE MISE EN PAGE ----- */
+/* Palier tablette (≥768px) : navigation inline, entête normal */
+@media (min-width: 768px) {
+  .hamburger, .mobile-drawer { display: none; }
+  .main-nav { display: block; }
+  .brand-name { display: block; }
+}
+
+/* Palier ordinateur portable (≥1024px) : espacement plus large, install visible */
+@media (min-width: 1024px) {
+  :root { --header-h: 84px; }
+  .install-btn { display: inline-flex; }
+}
+
+/* Palier grand écran (≥1600px) : on borne le confort de lecture */
+@media (min-width: 1600px) {
+  :root { --container: 1440px; }
+}
+
+/* Palier mobile étroit (≤400px) : on resserre légèrement les paddings */
+@media (max-width: 400px) {
+  .container { padding-inline: 1rem; }
+  .btn { padding: .85rem 1.3rem; font-size: .9rem; }
+}
+
+/* Impression (au cas où) */
+@media print {
+  .site-header, .mobile-drawer, .toast, .hero-frame, .scroll-cue { display: none !important; }
+  main { padding-top: 0; }
+}
+
+/* ====== admin.css (styles propres à l'administration) ====== */
+/* ============================================================================
+   ADMIN.CSS — Tableau de bord d'administration (admin.html)
+   Réutilise les variables de couleur/typo de style.css.
+   ============================================================================ */
+
+html, body { height: 100%; }
+body { overflow: hidden; }
+
+/* ----------------------------- ÉCRAN PIN ------------------------------------ */
+.pin-gate {
+  position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  background: var(--hero-grad, linear-gradient(160deg,#0A1B3D,#1656D6)); padding: 1.5rem;
+}
+.pin-card { width: 100%; max-width: 380px; text-align: center; color: #fff; }
+.pin-logo { height: 42px; margin: 0 auto 1.5rem; }
+.pin-card h1 { font-size: 1.5rem; margin-bottom: .5rem; }
+.pin-sub { color: rgba(255,255,255,.7); font-size: .9rem; margin-bottom: 1.6rem; }
+.pin-local-tag {
+  display: inline-block; margin: 0 auto 1rem; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--gold-bright); background: rgba(244,183,64,.12); border: 1px solid rgba(244,183,64,.35);
+  padding: .35rem .8rem; border-radius: 999px;
+}
+.local-badge {
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gold);
+  background: rgba(244,183,64,.12); border: 1px solid rgba(244,183,64,.3); padding: .25rem .6rem; border-radius: 999px;
+}
+.pin-input {
+  width: 100%; padding: .9rem 1.1rem; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08); color: #fff; font-size: 1.4rem; letter-spacing: .3em; text-align: center;
+  margin-bottom: 1rem;
+}
+.pin-input::placeholder { letter-spacing: normal; font-size: 1rem; color: rgba(255,255,255,.5); }
+.pin-error { color: #ff8a8a; font-size: .85rem; margin-top: .8rem; }
+.pin-forgot { display: block; margin: 1.2rem auto 0; font-size: .82rem; color: var(--gold-bright); text-decoration: underline; }
+.pin-note { margin-top: 2rem; font-size: .74rem; color: rgba(255,255,255,.5); line-height: 1.5; }
+
+/* ----------------------------- STRUCTURE GÉNÉRALE ---------------------------- */
+.dashboard { height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+
+.admin-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: .7rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--bg-elevated); flex-shrink: 0;
+}
+.admin-topbar-left { display: flex; align-items: center; gap: .7rem; }
+.admin-logo { height: 26px; }
+.admin-title { font-weight: 800; font-size: .95rem; }
+.dirty-badge { font-size: .74rem; color: var(--gold); font-family: var(--font-mono); }
+.admin-topbar-right { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+
+.admin-body { flex: 1; display: grid; grid-template-columns: 220px 1fr; overflow: hidden; }
+@media (min-width: 1200px) { .admin-body { grid-template-columns: 220px 1fr 360px; } }
+
+.admin-sidebar {
+  border-right: 1px solid var(--border); overflow-y: auto; padding: .8rem; display: flex; flex-direction: column; gap: .2rem;
+  background: var(--bg-elevated);
+}
+.admin-nav-btn {
+  text-align: left; padding: .65rem .8rem; border-radius: 10px; font-size: .87rem; font-weight: 600; color: var(--text-soft);
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.admin-nav-btn:hover { background: var(--bg-alt); color: var(--text); }
+.admin-nav-btn.is-active { background: var(--navy); color: #fff; }
+[data-theme="dark"] .admin-nav-btn.is-active { background: var(--gold); color: var(--navy); }
+
+.admin-content { overflow-y: auto; padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) 6rem; }
+.admin-panel { max-width: 760px; }
+.admin-panel h2 { font-size: 1.3rem; margin-bottom: .3rem; }
+.admin-panel > p.panel-desc { color: var(--text-soft); font-size: .88rem; margin-bottom: 1.6rem; }
+
+.admin-preview { border-left: 1px solid var(--border); display: none; flex-direction: column; background: var(--bg-alt); }
+@media (min-width: 1200px) { .admin-preview { display: flex; } }
+.admin-preview-head { display: flex; align-items: center; justify-content: space-between; padding: .8rem 1rem; font-size: .82rem; font-weight: 700; border-bottom: 1px solid var(--border); }
+.admin-preview-devices button { padding: .3rem .5rem; border-radius: 8px; }
+.admin-preview-devices button.is-active { background: var(--bg-elevated); box-shadow: var(--shadow-sm); }
+.admin-preview-frame-wrap { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 1.2rem; }
+#previewFrame { border: none; background: #fff; box-shadow: var(--shadow-md); border-radius: 14px; width: 390px; height: 844px; transform-origin: top center; transition: width .3s var(--ease), height .3s var(--ease); }
+.admin-preview-frame-wrap.is-desktop #previewFrame { width: 1280px; height: 900px; transform: scale(0.42); margin-bottom: -520px; }
+
+/* ----------------------------- CHAMPS DE FORMULAIRE -------------------------- */
+.field { margin-bottom: 1.3rem; }
+.field-label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: .4rem; color: var(--text); }
+.field-hint { font-size: .76rem; color: var(--text-soft); margin-top: .3rem; }
+.field input[type="text"], .field input[type="url"], .field input[type="tel"], .field input[type="email"],
+.field input[type="number"], .field textarea, .field select {
+  width: 100%; padding: .7rem .9rem; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg-elevated);
+  color: var(--text); font-size: .92rem; font-family: var(--font-body);
+}
+.field textarea { min-height: 80px; resize: vertical; line-height: 1.5; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+
+.bilingual-pair { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+@media (min-width: 640px) { .bilingual-pair { grid-template-columns: 1fr 1fr; } }
+.bilingual-pair .lang-tag { font-size: .68rem; font-weight: 700; color: var(--text-soft); margin-bottom: .25rem; display: block; font-family: var(--font-mono); letter-spacing: .06em; }
+
+.field-checkbox { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.1rem; }
+.field-checkbox input { width: 20px; height: 20px; accent-color: var(--gold); }
+.field-checkbox label { font-size: .88rem; font-weight: 600; }
+
+.field-color-row { display: flex; align-items: center; gap: .7rem; }
+.field-color-row input[type="color"] { width: 44px; height: 40px; border-radius: 10px; border: 1.5px solid var(--border); padding: 2px; background: var(--bg-elevated); }
+.field-color-row input[type="text"] { flex: 1; font-family: var(--font-mono); }
+
+.field-image-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.field-image-preview { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; background: var(--bg-alt); border: 1.5px solid var(--border); flex-shrink: 0; }
+.field-image-controls { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: .5rem; }
+
+/* ----------------------------- LISTES RÉPÉTABLES ------------------------------ */
+.list-editor-item {
+  border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 1rem 1.1rem; margin-bottom: .9rem; background: var(--bg-elevated);
+}
+.list-editor-item-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .3rem; cursor: pointer; }
+.list-editor-item-title { font-weight: 700; font-size: .9rem; display: flex; align-items: center; gap: .5rem; }
+.list-editor-item-actions { display: flex; align-items: center; gap: .3rem; flex-shrink: 0; }
+.list-editor-item-actions button { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-soft); }
+.list-editor-item-actions button:hover { background: var(--bg-alt); color: var(--text); }
+.list-editor-item-actions .danger:hover { color: #e0554f; }
+.list-editor-body { margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed var(--border); }
+.list-editor-body[hidden] { display: none; }
+.list-editor-add { width: 100%; padding: .8rem; border: 1.5px dashed var(--border); border-radius: var(--radius-md); font-weight: 700; font-size: .87rem; color: var(--text-soft); }
+.list-editor-add:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ----------------------------- DIVERS ----------------------------------------- */
+.admin-section-divider { border: none; border-top: 1px solid var(--border); margin: 1.8rem 0; }
+.toggle-pill-row { display: flex; gap: .4rem; }
+.toggle-pill { flex: 1; padding: .55rem; border-radius: 10px; border: 1.5px solid var(--border); font-size: .82rem; font-weight: 700; text-align: center; }
+.toggle-pill.is-active { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+@media (max-width: 1199px) {
+  .admin-body { grid-template-columns: 76px 1fr; }
+  .admin-nav-btn { text-align: center; font-size: 1.3rem; padding: .6rem .2rem; }
+  .admin-nav-btn span.nav-label { display: none; }
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ÉCRAN DE CONNEXION -->
+<div id="pinGate" class="pin-gate">
+  <div class="pin-card">
+    <img src="logo-white.png" alt="" class="pin-logo">
+    <h1 id="pinTitle">Administration du site</h1>
+    <p class="pin-local-tag">🔒 Outil local — non publié sur GitHub</p>
+    <p id="pinSubtitle" class="pin-sub"></p>
+    <input type="password" id="pinInput" autocomplete="off" placeholder="Mot de passe" class="pin-input">
+    <button type="button" id="pinSubmit" class="btn btn-gold btn-block">Entrer</button>
+    <p id="pinError" class="pin-error" hidden>Mot de passe incorrect. Réessayez.</p>
+    <button type="button" id="pinForgot" class="pin-forgot">Mot de passe oublié / réinitialiser</button>
+    <p class="pin-note">⚠️ Ce mot de passe protège l'accès sur cet appareil uniquement — ce n'est pas une sécurité forte (aucune page d'administration purement côté client ne peut l'être). Ce dossier n'est pas téléversé sur GitHub : gardez-le uniquement sur votre ordinateur.</p>
+  </div>
+</div>
+
+<!-- TABLEAU DE BORD -->
+<div id="dashboard" class="dashboard" hidden>
+
+  <header class="admin-topbar">
+    <div class="admin-topbar-left">
+      <img src="logo.png" alt="" class="admin-logo">
+      <span class="admin-title">Administration</span>
+      <span class="local-badge">local uniquement</span>
+      <span id="dirtyBadge" class="dirty-badge" hidden>● modifications non enregistrées</span>
+    </div>
+    <div class="admin-topbar-right">
+      <button type="button" id="btnImport" class="btn btn-outline btn-sm">Importer un data.json</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button type="button" id="btnResetPreview" class="btn btn-outline btn-sm">Revenir à la version publiée</button>
+      <button type="button" id="btnSavePreview" class="btn btn-outline btn-sm">Enregistrer l'aperçu</button>
+      <button type="button" id="btnDownload" class="btn btn-gold btn-sm">⬇ Télécharger data.json</button>
+      <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Ouvrir le site ↗</a>
+    </div>
+  </header>
+
+  <div class="admin-body">
+    <nav class="admin-sidebar" aria-label="Sections de l'administration" id="adminSidebar">
+    </nav>
+
+    <main class="admin-content" id="adminContent">
+      <!-- Les panneaux sont injectés ici par admin.js -->
+    </main>
+
+    <aside class="admin-preview">
+      <div class="admin-preview-head">
+        <span>Aperçu en direct</span>
+        <div class="admin-preview-devices">
+          <button type="button" class="is-active" data-device="mobile" title="Mobile">📱</button>
+          <button type="button" data-device="desktop" title="Ordinateur">🖥️</button>
+        </div>
+      </div>
+      <div class="admin-preview-frame-wrap" id="previewFrameWrap">
+        <iframe id="previewFrame" src="index.html" title="Aperçu du site"></iframe>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   POSSIBLE VIDÉOGRAPHIE — admin.js
+   Interface d'administration : édite un objet "data" en mémoire (structure
+   identique à data.json), synchronise un aperçu en direct via localStorage,
+   et permet de télécharger le data.json final à publier sur GitHub.
+   ============================================================================ */
+(() => {
+  "use strict";
+
+  const PREVIEW_KEY = "pv-preview-data";
+  const PIN_KEY = "pv-admin-pin";
+  const DEFAULT_PASSWORD = "Allah123@@@";
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    remove(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+
+  /* ============================================================================
+     PETITS UTILITAIRES DOM
+     ============================================================================ */
+  function el(tag, className, html) {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+  function elLabel(text) { return el("label", "field-label", text); }
+  function elHint(text) { return el("p", "field-hint", text); }
+  function ensureObj(obj, key) { if (!obj[key] || typeof obj[key] !== "object") obj[key] = {}; return obj[key]; }
+  function ensureBilingual(obj, key) {
+    if (!obj[key] || typeof obj[key] !== "object") obj[key] = { fr: typeof obj[key] === "string" ? obj[key] : "", en: "" };
+    if (obj[key].fr === undefined) obj[key].fr = "";
+    if (obj[key].en === undefined) obj[key].en = "";
+    return obj[key];
+  }
+
+  /* ============================================================================
+     ÉTAT GLOBAL
+     ============================================================================ */
+  const state = { data: null, dirty: false, syncTimer: null };
+
+  function onDirty() {
+    state.dirty = true;
+    document.getElementById("dirtyBadge").hidden = false;
+    scheduleSync();
+  }
+  function scheduleSync() {
+    clearTimeout(state.syncTimer);
+    state.syncTimer = setTimeout(syncPreviewNow, 350);
+  }
+  function syncPreviewNow() {
+    store.set(PREVIEW_KEY, JSON.stringify(state.data));
+    const frame = document.getElementById("previewFrame");
+    try { frame.contentWindow.postMessage({ type: "PV_PREVIEW_UPDATED" }, "*"); } catch (e) {}
+  }
+
+  /* ============================================================================
+     CHAMPS DE FORMULAIRE GÉNÉRIQUES
+     ============================================================================ */
+  function fieldText(parent, label, obj, key, opts) {
+    opts = opts || {};
+    const wrap = el("div", "field");
+    wrap.appendChild(elLabel(label));
+    const input = document.createElement(opts.multiline ? "textarea" : "input");
+    if (!opts.multiline) input.type = opts.type || "text";
+    if (opts.step) input.step = opts.step;
+    input.value = obj[key] !== undefined && obj[key] !== null ? obj[key] : "";
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    input.addEventListener("input", () => {
+      obj[key] = opts.type === "number" ? (parseFloat(input.value) || 0) : input.value;
+      onDirty();
+    });
+    wrap.appendChild(input);
+    if (opts.hint) wrap.appendChild(elHint(opts.hint));
+    parent.appendChild(wrap);
+    return input;
+  }
+
+  function fieldBilingual(parent, label, obj, key, opts) {
+    opts = opts || {};
+    const bi = ensureBilingual(obj, key);
+    const wrap = el("div", "field");
+    wrap.appendChild(elLabel(label));
+    const row = el("div", "bilingual-pair");
+    [["fr", "🇫🇷 Français"], ["en", "🇬🇧 English"]].forEach(([lang, tag]) => {
+      const col = el("div");
+      const tagEl = el("span", "lang-tag", tag);
+      col.appendChild(tagEl);
+      const input = document.createElement(opts.multiline ? "textarea" : "input");
+      if (!opts.multiline) input.type = "text";
+      input.value = bi[lang] || "";
+      input.addEventListener("input", () => { bi[lang] = input.value; onDirty(); });
+      col.appendChild(input);
+      row.appendChild(col);
+    });
+    wrap.appendChild(row);
+    if (opts.hint) wrap.appendChild(elHint(opts.hint));
+    parent.appendChild(wrap);
+  }
+
+  function fieldColor(parent, label, obj, key) {
+    const wrap = el("div", "field");
+    wrap.appendChild(elLabel(label));
+    const row = el("div", "field-color-row");
+    const colorInput = document.createElement("input");
+    colorInput.type = "color";
+    colorInput.value = /^#[0-9a-fA-F]{6}$/.test(obj[key]) ? obj[key] : "#000000";
+    const textInput = document.createElement("input");
+    textInput.type = "text"; textInput.value = obj[key] || "";
+    colorInput.addEventListener("input", () => { textInput.value = colorInput.value; obj[key] = colorInput.value; onDirty(); });
+    textInput.addEventListener("input", () => {
+      obj[key] = textInput.value;
+      if (/^#[0-9a-fA-F]{6}$/.test(textInput.value)) colorInput.value = textInput.value;
+      onDirty();
+    });
+    row.appendChild(colorInput); row.appendChild(textInput);
+    wrap.appendChild(row);
+    parent.appendChild(wrap);
+  }
+
+  function fieldCheckbox(parent, label, obj, key, onChangeExtra) {
+    const wrap = el("div", "field-checkbox");
+    const input = document.createElement("input");
+    input.type = "checkbox"; input.id = "chk_" + Math.random().toString(36).slice(2);
+    input.checked = obj[key] !== false;
+    const lbl = document.createElement("label");
+    lbl.htmlFor = input.id; lbl.textContent = label;
+    input.addEventListener("change", () => { obj[key] = input.checked; onDirty(); if (onChangeExtra) onChangeExtra(input.checked); });
+    wrap.appendChild(input); wrap.appendChild(lbl);
+    parent.appendChild(wrap);
+    return input;
+  }
+
+  function fieldSelect(parent, label, obj, key, options) {
+    const wrap = el("div", "field");
+    wrap.appendChild(elLabel(label));
+    const select = document.createElement("select");
+    options.forEach((o) => {
+      const opt = document.createElement("option");
+      opt.value = o.value; opt.textContent = o.label;
+      if (obj[key] === o.value) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.addEventListener("change", () => { obj[key] = select.value; onDirty(); });
+    wrap.appendChild(select);
+    parent.appendChild(wrap);
+    return select;
+  }
+
+  function fileToCompressedDataUrl(file, maxDim, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) { height = Math.round(height * (maxDim / width)); width = maxDim; }
+            else { width = Math.round(width * (maxDim / height)); height = maxDim; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width; canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", quality || 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function fieldImage(parent, label, obj, key, opts) {
+    opts = opts || {};
+    const wrap = el("div", "field");
+    wrap.appendChild(elLabel(label));
+    const row = el("div", "field-image-row");
+    const preview = document.createElement("img");
+    preview.className = "field-image-preview";
+    preview.src = obj[key] || "";
+    preview.onerror = () => { preview.style.opacity = ".3"; };
+    const controls = el("div", "field-image-controls");
+    const pathInput = document.createElement("input");
+    pathInput.type = "text"; pathInput.value = obj[key] || "";
+    pathInput.placeholder = "logo.jpg  (ou importez un fichier)";
+    pathInput.addEventListener("input", () => { obj[key] = pathInput.value; preview.src = pathInput.value; preview.style.opacity = "1"; onDirty(); });
+    const fileInput = document.createElement("input");
+    fileInput.type = "file"; fileInput.accept = "image/*";
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const dataUrl = await fileToCompressedDataUrl(file, opts.maxDim || 1100, 0.82);
+      obj[key] = dataUrl; pathInput.value = ""; preview.src = dataUrl; preview.style.opacity = "1";
+      onDirty();
+    });
+    controls.appendChild(pathInput); controls.appendChild(fileInput);
+    controls.appendChild(elHint("Importer un fichier l'enregistre directement dans data.json (pratique, mais alourdit le fichier). Pour de meilleures performances, hébergez l'image à la racine du site et collez son nom de fichier ci-dessus."));
+    row.appendChild(preview); row.appendChild(controls);
+    wrap.appendChild(row);
+    parent.appendChild(wrap);
+  }
+
+  /* ----------------------------- ÉDITEUR DE LISTES ---------------------------- */
+  function listEditor(parent, opts) {
+    // opts: {items, renderItem(body,item,index), newItem(), getTitle(item), addLabel, onReorder}
+    const wrap = el("div", "field");
+    if (opts.label) wrap.appendChild(elLabel(opts.label));
+    const listWrap = el("div");
+    wrap.appendChild(listWrap);
+
+    function redraw() {
+      listWrap.innerHTML = "";
+      opts.items.forEach((item, index) => {
+        const card = el("div", "list-editor-item");
+        const head = el("div", "list-editor-item-head");
+        const title = el("div", "list-editor-item-title", (item.enabled === false ? "🚫 " : "") + (opts.getTitle(item, index) || "Élément " + (index + 1)));
+        const actions = el("div", "list-editor-item-actions");
+
+        const upBtn = el("button", null, "↑"); upBtn.type = "button"; upBtn.title = "Monter";
+        upBtn.disabled = index === 0;
+        upBtn.addEventListener("click", (e) => { e.stopPropagation(); opts.items.splice(index - 1, 0, opts.items.splice(index, 1)[0]); onDirty(); redraw(); });
+
+        const downBtn = el("button", null, "↓"); downBtn.type = "button"; downBtn.title = "Descendre";
+        downBtn.disabled = index === opts.items.length - 1;
+        downBtn.addEventListener("click", (e) => { e.stopPropagation(); opts.items.splice(index + 1, 0, opts.items.splice(index, 1)[0]); onDirty(); redraw(); });
+
+        const delBtn = el("button", "danger", "✕"); delBtn.type = "button"; delBtn.title = "Supprimer";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (confirm("Supprimer cet élément ?")) { opts.items.splice(index, 1); onDirty(); redraw(); }
+        });
+
+        actions.appendChild(upBtn); actions.appendChild(downBtn); actions.appendChild(delBtn);
+        head.appendChild(title); head.appendChild(actions);
+
+        const body = el("div", "list-editor-body");
+        body.hidden = true;
+        head.addEventListener("click", () => { body.hidden = !body.hidden; });
+        opts.renderItem(body, item, index, () => { title.textContent = (item.enabled === false ? "🚫 " : "") + (opts.getTitle(item, index) || "Élément " + (index + 1)); });
+
+        card.appendChild(head); card.appendChild(body);
+        listWrap.appendChild(card);
+      });
+    }
+    redraw();
+
+    const addBtn = el("button", "list-editor-add", "+ " + (opts.addLabel || "Ajouter un élément"));
+    addBtn.type = "button";
+    addBtn.addEventListener("click", () => { opts.items.push(opts.newItem()); onDirty(); redraw(); });
+    wrap.appendChild(addBtn);
+    parent.appendChild(wrap);
+  }
+
+  function uid(prefix) { return prefix + "_" + Math.random().toString(36).slice(2, 8); }
+
+  /* ============================================================================
+     PANNEAUX
+     ============================================================================ */
+  const PANELS = [
+    { id: "general", icon: "🎨", label: "Général", render: renderGeneral },
+    { id: "social", icon: "📞", label: "Réseaux & coordonnées", render: renderSocial },
+    { id: "nav", icon: "📋", label: "Menu de navigation", render: renderNavPanel },
+    { id: "hero", icon: "🏠", label: "Accueil (Hero)", render: renderHero },
+    { id: "portfolio", icon: "🎬", label: "Réalisations", render: renderPortfolio },
+    { id: "tiktok", icon: "🎵", label: "TikTok", render: renderTikTok },
+    { id: "about", icon: "👤", label: "À propos", render: renderAbout },
+    { id: "quote", icon: "💬", label: "Citation", render: renderQuote },
+    { id: "custom", icon: "🧩", label: "Blocs personnalisés", render: renderCustom },
+    { id: "pricing", icon: "💰", label: "Tarifs", render: renderPricing },
+    { id: "contact", icon: "✉️", label: "Contact", render: renderContact },
+    { id: "footer", icon: "⬇", label: "Pied de page", render: renderFooter },
+    { id: "danger", icon: "⚙️", label: "Mot de passe", render: renderDanger },
+  ];
+
+  function panelHeader(container, title, desc) {
+    container.appendChild(el("h2", null, title));
+    if (desc) container.appendChild(el("p", "panel-desc", desc));
+  }
+
+  function renderGeneral(container) {
+    const d = state.data;
+    panelHeader(container, "Général", "Marque, couleurs et polices utilisées sur tout le site.");
+    fieldText(container, "Nom de la marque", d.meta, "brandName");
+    fieldText(container, "« Powered by »", d.meta, "poweredBy");
+    fieldImage(container, "Logo (fond clair)", d.meta, "logo");
+    fieldImage(container, "Logo (version blanche)", d.meta, "logoWhite");
+    fieldImage(container, "Image de partage (Open Graph, 1200×630)", d.meta, "ogImage");
+    fieldText(container, "URL du site une fois publié", d.meta, "siteUrl", { hint: "Utilisée pour les liens de partage. Exemple : https://votre-nom.github.io/possible-videographie/" });
+    fieldBilingual(container, "Titre de la page (onglet + SEO)", d.meta, "metaTitle");
+    fieldBilingual(container, "Description (SEO + partage)", d.meta, "metaDescription", { multiline: true });
+
+    hr(container);
+    fieldSelect(container, "Langue par défaut", d.meta, "defaultLang", [{ value: "fr", label: "Français" }, { value: "en", label: "English" }]);
+    fieldSelect(container, "Thème par défaut", d.meta, "defaultTheme", [{ value: "dark", label: "Sombre" }, { value: "light", label: "Clair" }]);
+    fieldSelect(container, "Police du site", d.theme, "activePreset", Object.keys(d.fontPresets).map((k) => ({ value: k, label: d.fontPresets[k].label || k })));
+
+    hr(container);
+    container.appendChild(el("h3", null, "Couleurs de marque"));
+    const brandRow = el("div"); brandRow.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;";
+    fieldColor(brandRow, "Bleu marine", d.theme.brand, "navy");
+    fieldColor(brandRow, "Bleu profond", d.theme.brand, "blueDeep");
+    fieldColor(brandRow, "Bleu principal", d.theme.brand, "blue");
+    fieldColor(brandRow, "Bleu clair", d.theme.brand, "blueLight");
+    fieldColor(brandRow, "Or / jaune", d.theme.brand, "gold");
+    fieldColor(brandRow, "Or clair", d.theme.brand, "goldBright");
+    container.appendChild(brandRow);
+
+    container.appendChild(el("h3", null, "Thème clair")).style.marginTop = "1.6rem";
+    const lightRow = el("div"); lightRow.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;";
+    fieldColor(lightRow, "Fond", d.theme.light, "bg");
+    fieldColor(lightRow, "Fond (cartes)", d.theme.light, "bgElevated");
+    fieldColor(lightRow, "Fond (alterné)", d.theme.light, "bgAlt");
+    fieldColor(lightRow, "Texte", d.theme.light, "text");
+    fieldColor(lightRow, "Texte secondaire", d.theme.light, "textSoft");
+    container.appendChild(lightRow);
+
+    const darkTitle = el("h3", null, "Thème sombre"); darkTitle.style.marginTop = "1.6rem";
+    container.appendChild(darkTitle);
+    const darkRow = el("div"); darkRow.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;";
+    fieldColor(darkRow, "Fond", d.theme.dark, "bg");
+    fieldColor(darkRow, "Fond (cartes)", d.theme.dark, "bgElevated");
+    fieldColor(darkRow, "Fond (alterné)", d.theme.dark, "bgAlt");
+    fieldColor(darkRow, "Texte", d.theme.dark, "text");
+    fieldColor(darkRow, "Texte secondaire", d.theme.dark, "textSoft");
+    container.appendChild(darkRow);
+  }
+
+  function renderSocial(container) {
+    const s = state.data.social;
+    panelHeader(container, "Réseaux & coordonnées", "Ces informations alimentent automatiquement le Hero, TikTok, Contact et le pied de page.");
+    fieldText(container, "Lien WhatsApp (https://wa.me/...)", s, "whatsapp");
+    fieldText(container, "Numéro WhatsApp affiché", s, "whatsappDisplay");
+    fieldText(container, "Téléphone (format +229...)", s, "phone");
+    fieldText(container, "Téléphone affiché", s, "phoneDisplay");
+    fieldText(container, "Email", s, "email", { type: "email" });
+    hr(container);
+    fieldText(container, "Lien TikTok complet", s, "tiktok");
+    fieldText(container, "Identifiant TikTok (sans @)", s, "tiktokHandle");
+    fieldText(container, "Lien Instagram", s, "instagram");
+    fieldText(container, "Lien Snapchat", s, "snapchat");
+  }
+
+  function renderNavPanel(container) {
+    panelHeader(container, "Menu de navigation", "Les liens affichés dans l'en-tête et le menu mobile.");
+    listEditor(container, {
+      items: state.data.nav,
+      addLabel: "Ajouter un lien",
+      getTitle: (item) => (item.label && item.label.fr) || item.id,
+      newItem: () => ({ id: uid("nav"), enabled: true, label: { fr: "Nouveau lien", en: "New link" }, href: "#" }),
+      renderItem: (body, item, i, refreshTitle) => {
+        fieldCheckbox(body, "Visible", item, "enabled", refreshTitle);
+        fieldBilingual(body, "Libellé", item, "label");
+        fieldText(body, "Lien (ex: #accueil ou https://...)", item, "href");
+        body.addEventListener("input", refreshTitle);
+      },
+    });
+  }
+
+  function renderHero(container) {
+    const h = state.data.sections.hero;
+    panelHeader(container, "Section Accueil (Hero)");
+    fieldCheckbox(container, "Afficher cette section", h, "enabled");
+    fieldText(container, "Titre principal", h, "title");
+    fieldBilingual(container, "Sur-titre (spécialités)", h, "eyebrow");
+    fieldBilingual(container, "Accroche", h, "tagline");
+    fieldBilingual(container, "Texte de présentation", h, "lede", { multiline: true });
+    fieldBilingual(container, "Bouton 1 — libellé", h, "ctaPrimaryLabel");
+    fieldText(container, "Bouton 1 — lien", h, "ctaPrimaryHref");
+    fieldBilingual(container, "Bouton 2 — libellé", h, "ctaSecondaryLabel");
+    fieldText(container, "Bouton 2 — lien", h, "ctaSecondaryHref");
+    fieldImage(container, "Photo principale (grande, en haut de page)", h, "photo", { maxDim: 1400 });
+    fieldBilingual(container, "Texte alternatif de la photo", h, "photoAlt");
+    fieldBilingual(container, "Étiquette sur la photo", h, "photoTag");
+  }
+
+  function renderPortfolio(container) {
+    const p = state.data.sections.portfolio;
+    panelHeader(container, "Réalisations", "La grille de vidéos / photos avec filtres par catégorie.");
+    fieldCheckbox(container, "Afficher cette section", p, "enabled");
+    fieldBilingual(container, "Sur-titre", p, "eyebrow");
+    fieldBilingual(container, "Titre", p, "title");
+    fieldBilingual(container, "Texte", p, "lede", { multiline: true });
+
+    hr(container);
+    container.appendChild(el("h3", null, "Filtres"));
+    listEditor(container, {
+      items: p.filters, addLabel: "Ajouter un filtre",
+      getTitle: (item) => (item.label && item.label.fr) || item.id,
+      newItem: () => ({ id: uid("f"), label: { fr: "Nouveau filtre", en: "New filter" } }),
+      renderItem: (body, item, i, refreshTitle) => {
+        fieldText(body, "Identifiant (utilisé comme catégorie, ex: reels)", item, "id");
+        fieldBilingual(body, "Libellé", item, "label");
+        body.addEventListener("input", refreshTitle);
+      },
+    });
+
+    hr(container);
+    container.appendChild(el("h3", null, "Projets"));
+    listEditor(container, {
+      items: p.items, addLabel: "Ajouter un projet",
+      getTitle: (item) => (item.title && item.title.fr) || item.id,
+      newItem: () => ({ id: uid("item"), enabled: true, category: p.filters[1] ? p.filters[1].id : "reels", ratio: "vertical", title: { fr: "Nouveau projet", en: "New project" }, desc: { fr: "", en: "" }, media: { type: "video", src: "nouveau.mp4", poster: "" } }),
+      renderItem: (body, item, i, refreshTitle) => {
+        fieldCheckbox(body, "Visible", item, "enabled", refreshTitle);
+        fieldBilingual(body, "Titre", item, "title");
+        fieldBilingual(body, "Description", item, "desc", { multiline: true });
+        fieldSelect(body, "Catégorie", item, "category", p.filters.filter((f) => f.id !== "all").map((f) => ({ value: f.id, label: f.label.fr })));
+        fieldSelect(body, "Format", item, "ratio", [{ value: "vertical", label: "Vertical (9:16)" }, { value: "horizontal", label: "Horizontal (16:9)" }, { value: "square", label: "Carré / portrait" }]);
+        const mediaObj = item.media || (item.media = { type: "video", src: "", poster: "" });
+        const typeSelect = fieldSelect(body, "Type de média", mediaObj, "type", [{ value: "video", label: "Vidéo" }, { value: "image", label: "Photo" }]);
+        fieldText(body, "Nom du fichier (ex: video1.mp4 ou photo1.jpg)", mediaObj, "src");
+        const uploadWrap = el("div", "field");
+        uploadWrap.appendChild(elHint("📷 Ou importez directement une photo depuis votre téléphone (elle sera intégrée dans data.json — pratique, mais l'alourdit un peu). Pour les vidéos, ce n'est pas proposé : trop volumineux pour data.json — utilisez le nom de fichier ci-dessus, puis envoyez le fichier vidéo sur GitHub à côté des autres."));
+        const uploadInput = document.createElement("input");
+        uploadInput.type = "file"; uploadInput.accept = "image/*";
+        uploadInput.addEventListener("change", async () => {
+          const file = uploadInput.files[0];
+          if (!file) return;
+          const dataUrl = await fileToCompressedDataUrl(file, 1400, 0.85);
+          mediaObj.type = "image"; mediaObj.src = dataUrl; typeSelect.value = "image";
+          onDirty(); refreshTitle();
+        });
+        uploadWrap.appendChild(uploadInput);
+        body.appendChild(uploadWrap);
+        if (mediaObj.type === "video") fieldImage(body, "Image de couverture (poster)", mediaObj, "poster");
+        body.addEventListener("input", refreshTitle);
+      },
+    });
+  }
+
+  function renderTikTok(container) {
+    const tk = state.data.sections.tiktok;
+    panelHeader(container, "Section TikTok");
+    fieldCheckbox(container, "Afficher cette section", tk, "enabled");
+    fieldBilingual(container, "Sur-titre", tk, "eyebrow");
+    fieldBilingual(container, "Titre", tk, "title");
+    fieldBilingual(container, "Texte", tk, "lede", { multiline: true });
+    fieldBilingual(container, "Note technique (sous le texte)", tk, "note", { multiline: true });
+    fieldBilingual(container, "Bouton — libellé", tk, "ctaLabel");
+    container.appendChild(elHint("Le compte TikTok intégré est celui renseigné dans « Réseaux & coordonnées »."));
+  }
+
+  function renderAbout(container) {
+    const a = state.data.sections.about;
+    panelHeader(container, "À propos");
+    fieldCheckbox(container, "Afficher cette section", a, "enabled");
+    fieldBilingual(container, "Sur-titre", a, "eyebrow");
+    fieldBilingual(container, "Titre", a, "title");
+    fieldBilingual(container, "Texte", a, "lede", { multiline: true });
+    fieldImage(container, "Photo principale", a, "photoMain", { maxDim: 1100 });
+    fieldImage(container, "Photo en médaillon (optionnelle)", a, "photoInset", { maxDim: 700 });
+    fieldBilingual(container, "Texte alternatif des photos", a, "photoAlt");
+
+    hr(container);
+    container.appendChild(el("h3", null, "Savoir-faire"));
+    const iconOptions = [{ value: "camera", label: "Caméra" }, { value: "viewfinder", label: "Viseur" }, { value: "aperture", label: "Diaphragme" }, { value: "timeline", label: "Montage" }, { value: "clapper", label: "Clap" }];
+    listEditor(container, {
+      items: a.skills, addLabel: "Ajouter une compétence",
+      getTitle: (item) => (item.title && item.title.fr) || item.id,
+      newItem: () => ({ id: uid("skill"), enabled: true, icon: "camera", title: { fr: "Nouvelle compétence", en: "New skill" }, desc: { fr: "", en: "" } }),
+      renderItem: (body, item, i, refreshTitle) => {
+        fieldCheckbox(body, "Visible", item, "enabled", refreshTitle);
+        fieldBilingual(body, "Titre", item, "title");
+        fieldBilingual(body, "Description", item, "desc", { multiline: true });
+        fieldSelect(body, "Icône", item, "icon", iconOptions);
+        body.addEventListener("input", refreshTitle);
+      },
+    });
+  }
+
+  function renderQuote(container) {
+    const q = state.data.sections.quote;
+    panelHeader(container, "Citation");
+    fieldCheckbox(container, "Afficher cette section", q, "enabled");
+    fieldBilingual(container, "Sur-titre", q, "eyebrow");
+    fieldBilingual(container, "Citation", q, "quote", { multiline: true });
+    fieldText(container, "Auteur", q, "author");
+    fieldBilingual(container, "Rôle de l'auteur", q, "authorRole");
+    fieldImage(container, "Photo principale", q, "photoMain", { maxDim: 1000 });
+    fieldImage(container, "Photo en médaillon (optionnelle)", q, "photoInset", { maxDim: 650 });
+    fieldBilingual(container, "Texte alternatif des photos", q, "photoAlt");
+  }
+
+  function renderCustom(container) {
+    panelHeader(container, "Blocs personnalisés", "Ajoutez des sections libres (titre + texte + image + bouton). Elles apparaissent entre « Citation » et « Tarifs ».");
+    listEditor(container, {
+      items: state.data.customBlocks, addLabel: "Ajouter un bloc",
+      getTitle: (item) => (item.title && item.title.fr) || "Bloc",
+      newItem: () => ({ id: uid("block"), enabled: true, title: { fr: "Nouveau bloc", en: "New block" }, text: { fr: "", en: "" }, image: "", imageAlt: { fr: "", en: "" }, buttonLabel: { fr: "", en: "" }, buttonHref: "", showContactButtons: false }),
+      renderItem: (body, item, i, refreshTitle) => {
+        fieldCheckbox(body, "Visible", item, "enabled", refreshTitle);
+        fieldBilingual(body, "Titre", item, "title");
+        fieldBilingual(body, "Texte", item, "text", { multiline: true });
+        fieldImage(body, "Image (optionnelle)", item, "image");
+        fieldBilingual(body, "Bouton — libellé (laisser vide pour masquer)", item, "buttonLabel");
+        fieldText(body, "Bouton — lien", item, "buttonHref");
+        fieldCheckbox(body, "Afficher les 3 boutons de contact (WhatsApp / Appel / Email — utilise vos mêmes coordonnées que la section Contact)", item, "showContactButtons");
+        body.addEventListener("input", refreshTitle);
+      },
+    });
+  }
+
+  function renderPricing(container) {
+    const pr = state.data.sections.pricing;
+    panelHeader(container, "Tarifs");
+    fieldCheckbox(container, "Afficher cette section", pr, "enabled");
+    fieldBilingual(container, "Sur-titre", pr, "eyebrow");
+    fieldBilingual(container, "Titre", pr, "title");
+    fieldBilingual(container, "Texte", pr, "lede", { multiline: true });
+    fieldBilingual(container, "Libellé du prix (ex: « À partir de »)", pr, "priceLabel");
+    fieldText(container, "Prix de départ en FCFA", pr, "basePriceXOF", { type: "number", step: "500" });
+    hr(container);
+    container.appendChild(el("h3", null, "Taux de conversion indicatifs (1 FCFA = ...)"));
+    const fxRow = el("div"); fxRow.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;";
+    fieldText(fxRow, "Taux EUR", pr.fx, "EUR", { type: "number", step: "0.000001" });
+    fieldText(fxRow, "Taux USD", pr.fx, "USD", { type: "number", step: "0.000001" });
+    container.appendChild(fxRow);
+    container.appendChild(elHint("Le FCFA (XOF) est fixé à 1 € = 655,957 FCFA. Le taux USD fluctue — pensez à le mettre à jour de temps en temps."));
+
+    hr(container);
+    fieldBilingual(container, "Note sous le prix", pr, "priceNote", { multiline: true });
+    fieldBilingual(container, "Note sur la conversion", pr, "fxNote", { multiline: true });
+    fieldBilingual(container, "Bouton — libellé", pr, "ctaLabel");
+
+    hr(container);
+    container.appendChild(el("h3", null, "Points clés"));
+    listEditor(container, {
+      items: pr.bullets, addLabel: "Ajouter un point",
+      getTitle: (item) => (item.title && item.title.fr) || "Point",
+      newItem: () => ({ id: uid("b"), enabled: true, title: { fr: "Nouveau point", en: "New point" }, desc: { fr: "", en: "" } }),
+      renderItem: (body, item, i, refreshTitle) => {
+        fieldCheckbox(body, "Visible", item, "enabled", refreshTitle);
+        fieldBilingual(body, "Titre", item, "title");
+        fieldBilingual(body, "Description", item, "desc", { multiline: true });
+        body.addEventListener("input", refreshTitle);
+      },
+    });
+  }
+
+  function renderContact(container) {
+    const c = state.data.sections.contact;
+    panelHeader(container, "Contact");
+    fieldCheckbox(container, "Afficher cette section", c, "enabled");
+    fieldBilingual(container, "Sur-titre", c, "eyebrow");
+    fieldBilingual(container, "Titre", c, "title");
+    fieldBilingual(container, "Texte", c, "lede", { multiline: true });
+    hr(container);
+    fieldBilingual(container, "Carte WhatsApp — titre", c, "whatsappTitle");
+    fieldBilingual(container, "Carte WhatsApp — description", c, "whatsappDesc");
+    fieldBilingual(container, "Carte Appel — titre", c, "callTitle");
+    fieldBilingual(container, "Carte Appel — description", c, "callDesc");
+    fieldBilingual(container, "Carte Email — titre", c, "emailTitle");
+    fieldBilingual(container, "Carte Email — description", c, "emailDesc");
+    fieldBilingual(container, "Titre « Suivez mon travail »", c, "socialsTitle");
+    container.appendChild(elHint("Les numéros/adresses affichés viennent de « Réseaux & coordonnées »."));
+  }
+
+  function renderFooter(container) {
+    const f = state.data.footer;
+    panelHeader(container, "Pied de page");
+    fieldBilingual(container, "Description sous le logo", f, "tagline", { multiline: true });
+    fieldBilingual(container, "Titre colonne Navigation", f, "navTitle");
+    fieldBilingual(container, "Titre colonne Contact", f, "contactTitle");
+    fieldBilingual(container, "Titre colonne Réseaux", f, "followTitle");
+    fieldBilingual(container, "Mention « droits réservés »", f, "rights");
+  }
+
+  function renderDanger(container) {
+    panelHeader(container, "Mot de passe d'administration", "Ce mot de passe protège l'accès à cet outil sur cet appareil uniquement (ce n'est pas une sécurité forte — voir la note en bas de l'écran de connexion). Le fichier admin.html ne doit jamais être envoyé sur GitHub.");
+    const btn = el("button", "btn btn-outline", "Changer le mot de passe");
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      const next = prompt("Nouveau mot de passe (4 caractères minimum) :");
+      if (next && next.length >= 4) { store.set(PIN_KEY, next); alert("Mot de passe mis à jour sur cet appareil."); }
+      else if (next !== null) alert("Le mot de passe doit contenir au moins 4 caractères.");
+    });
+    container.appendChild(btn);
+
+    const btn2 = el("button", "btn btn-outline", "Revenir au mot de passe par défaut");
+    btn2.type = "button"; btn2.style.marginLeft = ".6rem";
+    btn2.addEventListener("click", () => {
+      if (confirm("Revenir au mot de passe par défaut fourni avec le site ?")) { store.set(PIN_KEY, DEFAULT_PASSWORD); alert("Mot de passe réinitialisé à sa valeur par défaut."); }
+    });
+    container.appendChild(btn2);
+  }
+
+  function hr(container) { container.appendChild(el("hr", "admin-section-divider")); }
+
+  /* ============================================================================
+     NAVIGATION ENTRE PANNEAUX
+     ============================================================================ */
+  function buildSidebar() {
+    const sidebar = document.getElementById("adminSidebar");
+    sidebar.innerHTML = "";
+    PANELS.forEach((p, i) => {
+      const btn = el("button", "admin-nav-btn" + (i === 0 ? " is-active" : ""));
+      btn.type = "button";
+      btn.setAttribute("data-panel", p.id);
+      btn.innerHTML = `${p.icon} <span class="nav-label">${p.label}</span>`;
+      btn.addEventListener("click", () => showPanel(p.id));
+      sidebar.appendChild(btn);
+    });
+  }
+  function showPanel(id) {
+    document.querySelectorAll(".admin-nav-btn").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-panel") === id));
+    const container = document.getElementById("adminContent");
+    container.innerHTML = "";
+    const panelWrap = el("div", "admin-panel");
+    container.appendChild(panelWrap);
+    const panel = PANELS.find((p) => p.id === id);
+    if (panel) panel.render(panelWrap);
+    container.scrollTop = 0;
+  }
+
+  /* ============================================================================
+     CHARGEMENT / SAUVEGARDE
+     ============================================================================ */
+  async function loadInitialData() {
+    const draft = store.get(PREVIEW_KEY);
+    if (draft) {
+      try {
+        const parsed = JSON.parse(draft);
+        if (confirm("Un brouillon local a été trouvé (modifications non publiées). Voulez-vous le reprendre ?\n\nAnnuler = repartir du data.json publié.")) {
+          return parsed;
+        }
+      } catch (e) {}
+    }
+    const res = await fetch("data.json", { cache: "no-store" });
+    return await res.json();
+  }
+
+  function downloadJson() {
+    const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "data.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  function wireTopbar() {
+    document.getElementById("btnSavePreview").addEventListener("click", () => {
+      syncPreviewNow();
+      state.dirty = false;
+      document.getElementById("dirtyBadge").hidden = true;
+      const btn = document.getElementById("btnSavePreview");
+      const original = btn.textContent; btn.textContent = "✓ Aperçu synchronisé";
+      setTimeout(() => (btn.textContent = original), 1500);
+    });
+    document.getElementById("btnDownload").addEventListener("click", downloadJson);
+    document.getElementById("btnResetPreview").addEventListener("click", () => {
+      if (confirm("Revenir à la version publiée ? Le brouillon local sera supprimé de cet appareil.")) {
+        store.remove(PREVIEW_KEY);
+        window.location.reload();
+      }
+    });
+    document.getElementById("btnImport").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        state.data = JSON.parse(text);
+        syncPreviewNow();
+        showPanel("general");
+        alert("data.json importé. Vous éditez maintenant ce fichier.");
+      } catch (err) { alert("Fichier JSON invalide."); }
+    });
+
+    document.querySelectorAll(".admin-preview-devices button").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".admin-preview-devices button").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        document.getElementById("previewFrameWrap").classList.toggle("is-desktop", b.getAttribute("data-device") === "desktop");
+      });
+    });
+  }
+
+  /* ============================================================================
+     ÉCRAN PIN
+     ============================================================================ */
+  function initPinGate() {
+    const gate = document.getElementById("pinGate");
+    const dashboard = document.getElementById("dashboard");
+    const input = document.getElementById("pinInput");
+    const submit = document.getElementById("pinSubmit");
+    const error = document.getElementById("pinError");
+    const subtitle = document.getElementById("pinSubtitle");
+    const forgot = document.getElementById("pinForgot");
+
+    // Initialise le mot de passe par défaut au tout premier lancement sur cet appareil.
+    if (!store.get(PIN_KEY)) store.set(PIN_KEY, DEFAULT_PASSWORD);
+    subtitle.textContent = "Entrez le mot de passe pour continuer.";
+
+    function unlock() { gate.hidden = true; dashboard.hidden = false; boot(); }
+
+    submit.addEventListener("click", () => {
+      const val = input.value;
+      const pass = store.get(PIN_KEY) || DEFAULT_PASSWORD;
+      if (val === pass) { error.hidden = true; unlock(); }
+      else { error.hidden = false; input.value = ""; input.focus(); }
+    });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit.click(); });
+    forgot.addEventListener("click", () => {
+      if (confirm("Réinitialiser le mot de passe sur cet appareil et revenir au mot de passe par défaut ?")) {
+        store.set(PIN_KEY, DEFAULT_PASSWORD);
+        error.hidden = true; input.value = "";
+        alert("Mot de passe réinitialisé à sa valeur par défaut.");
+      }
+    });
+  }
+
+  /* ============================================================================
+     DÉMARRAGE
+     ============================================================================ */
+  async function boot() {
+    buildSidebar();
+    wireTopbar();
+    try {
+      state.data = await loadInitialData();
+    } catch (err) {
+      document.getElementById("adminContent").innerHTML = "<p style='padding:2rem'>Impossible de charger data.json. Ouvrez ce dossier avec un petit serveur local lancé depuis le dossier du projet (ex. <code>python3 -m http.server 8000</code>), puis ouvrez <code>http://localhost:8000/admin.html</code> — l'ouverture directe du fichier (double-clic) est bloquée par le navigateur.</p>";
+      return;
+    }
+    showPanel("general");
+    syncPreviewNow();
+    window.addEventListener("beforeunload", (e) => {
+      if (state.dirty) { e.preventDefault(); e.returnValue = ""; }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initPinGate);
+})();
+</script>
+</body>
+</html>
