@@ -1,10 +1,23 @@
-Placez vos fichiers vidéo (.mp4) DIRECTEMENT À LA RACINE du site — au même
-endroit que index.html, style.css, etc. (structure aplatie, sans sous-dossier).
+Les 8 vidéos du portfolio pointent maintenant vers TikTok (aucun fichier
+local à déposer pour celles-ci — au clic, le visiteur est redirigé vers la
+vraie vidéo sur TikTok, connexion internet nécessaire).
 
-Les noms attendus par défaut (modifiables depuis l'admin, panneau "Réalisations") :
-  video1.mp4, video2.mp4, video3.mp4, video4.mp4, video5.mp4, video6.mp4
+Vous pouvez changer ces liens, leur titre, ou l'ordre à tout moment depuis
+l'admin (panneau "Réalisations").
 
-Conseils :
+── Ajouter une vidéo hébergée directement sur le site (optionnel) ──
+
+Si un jour vous préférez héberger une vidéo directement sur le site plutôt
+que via TikTok (lecture en grand sur la page, fonctionne aussi hors-ligne) :
+
+1. Dans l'admin, panneau "Réalisations", ajoutez un projet et choisissez
+   le type "Vidéo (fichier hébergé sur le site)".
+2. Donnez-lui un nom de fichier (ex. video-mariage.mp4).
+3. Déposez le fichier vidéo correspondant DIRECTEMENT À LA RACINE du site
+   — au même endroit que index.html, style.css, etc. (structure aplatie,
+   sans sous-dossier) — puis envoyez-le sur GitHub comme les autres fichiers.
+
+Conseils pour ce cas :
 - Format MP4 (H.264), pensez à compresser vos vidéos avant de les ajouter
   (des fichiers trop lourds ralentissent le chargement et la mise en cache
   hors-ligne). Visez autour de 5 à 15 Mo par vidéo courte.
@@ -12,6 +25,6 @@ Conseils :
 - Vidéos horizontales (Clips/Projets) : format 16:9, ex. 1920×1080.
 - GitHub (sans Git LFS) refuse tout fichier de plus de 100 Mo et déconseille
   déjà au-delà de 50 Mo — restez sous cette limite par vidéo.
-- Ce fichier texte ne gêne en rien le fonctionnement du site — vous pouvez
-  le supprimer une fois vos vraies vidéos ajoutées (ou simplement ne pas
-  l'envoyer sur GitHub).
+
+Ce fichier texte ne gêne en rien le fonctionnement du site — vous pouvez
+le supprimer, ou simplement ne pas l'envoyer sur GitHub.

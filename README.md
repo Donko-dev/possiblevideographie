@@ -13,6 +13,7 @@ sur GitHub **depuis un téléphone**, en une seule sélection multiple de
 fichiers (les téléphones ne permettent pas d'envoyer un dossier entier).
 
 > **🆕 Dernière mise à jour :**
+> - Les **8 vraies vidéos TikTok** sont intégrées dans le portfolio — au clic, redirection vers la vidéo sur TikTok.
 > - Nouvelle section **Contrats & Partenariats** (boutons WhatsApp/Appel/Email connectés à vos coordonnées).
 > - Vidéos et photos du portfolio désormais **visualisables en grand directement sur la page** (lightbox), sans quitter le site.
 > - Correction : les vidéos ne se lançaient pas une fois le site en ligne (conflit entre le mode hors-ligne et la lecture vidéo).
@@ -127,8 +128,20 @@ voir la version en ligne actuelle.
 
 ## 5. Ajouter vos vraies vidéos / photos
 
-Le portfolio est livré avec 9 emplacements de démonstration. Deux méthodes,
-selon le type de média :
+Le portfolio contient 11 emplacements : **8 vidéos TikTok** (vos vraies
+vidéos, déjà en place) et **3 photos** de démonstration à remplacer.
+
+**🎥 Vidéos TikTok — déjà configurées :**
+Les 8 vidéos pointent vers vos vrais liens TikTok. Au clic, le visiteur est
+redirigé vers la vidéo sur TikTok (nouvel onglet, connexion internet
+nécessaire) — rien à héberger, rien à envoyer sur GitHub pour celles-ci.
+Pour changer un lien, son titre, sa catégorie, ou ajouter/retirer une
+vidéo TikTok : admin, panneau "Réalisations", type de média "Vidéo TikTok
+(lien externe)".
+
+*Vous préférez héberger une vidéo directement sur le site plutôt que via
+TikTok ?* C'est toujours possible (type "Vidéo (fichier hébergé sur le
+site)" dans l'admin) — voir `LISEZ-MOI-videos.txt` pour la marche à suivre.
 
 **📷 Photos — deux façons de faire :**
 1. **Le plus simple** : dans l'admin, panneau "Réalisations", ouvrez le
@@ -140,15 +153,6 @@ selon le type de média :
    `photo1.jpg`), puis indiquez juste son nom dans le champ "Nom du
    fichier" de l'admin. Envoyez ensuite le fichier sur GitHub comme les
    autres (étape 2).
-
-**🎥 Vidéos — une seule façon possible :**
-Une vidéo ne peut PAS être intégrée dans `data.json` (bien trop volumineux).
-Déposez donc le fichier **à la racine du site** (`video1.mp4` à
-`video6.mp4`, voir `LISEZ-MOI-videos.txt`), indiquez son nom dans l'admin
-(panneau "Réalisations"), puis envoyez-le sur GitHub comme les autres
-fichiers (étape 2). C'est la seule étape qui ne peut pas se faire
-entièrement depuis l'admin — GitHub Pages ne pouvant pas héberger de
-fichier vidéo autrement que comme un fichier à part entière.
 
 ---
 
@@ -168,14 +172,15 @@ manipulation n'est nécessaire, ni dans `data.json`, ni dans l'admin.
 | `icon-192.png`, `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png` | Icône si installé sur Android |
 | `og-image.png` | Image affichée au partage du lien (WhatsApp, Instagram...) |
 
-⚠️ **Nuance pour les vidéos/photos du portfolio** (`video1.mp4`, `photo1.jpg`...) :
-remplacer le fichier (même nom) met bien à jour instantanément la vidéo/photo
-affichée — ça, ça marche pareil, sans toucher à `data.json`. Mais le
-**titre et la catégorie** affichés à côté (ex. "Tournage terrain — Cotonou")
-restent ceux d'origine, puisqu'ils sont écrits séparément dans `data.json`.
-Si le nouveau contenu n'a plus rien à voir avec ce titre, un petit tour par
-l'admin (panneau "Réalisations") pour l'ajuster reste recommandé — mais ce
-n'est qu'un texte à corriger, pas une obligation technique.
+⚠️ **Nuance pour les photos du portfolio** (`photo1.jpg`...) :
+remplacer le fichier (même nom) met bien à jour instantanément la photo
+affichée — ça marche sans toucher à `data.json`. Mais le **titre et la
+catégorie** affichés à côté restent ceux d'origine, puisqu'ils sont écrits
+séparément dans `data.json`. Si le nouveau contenu n'a plus rien à voir
+avec ce titre, un petit tour par l'admin (panneau "Réalisations") pour
+l'ajuster reste recommandé — mais ce n'est qu'un texte à corriger, pas une
+obligation technique. *(Les 8 vidéos, elles, n'ont pas de fichier à
+remplacer sur GitHub — voir section 5.)*
 
 ---
 

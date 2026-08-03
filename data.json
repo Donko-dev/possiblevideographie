@@ -201,40 +201,154 @@
       ],
       "items": [
         {
-          "id": "item1",
+          "id": "tiktok-1",
           "enabled": true,
           "category": "reels",
           "ratio": "vertical",
           "title": {
-            "fr": "Tournage terrain — Cotonou",
-            "en": "Field shoot — Cotonou"
+            "fr": "Réalisation 1",
+            "en": "Project 1"
           },
           "desc": {
-            "fr": "Prise de vue mobile en conditions réelles, format vertical prêt pour les réseaux.",
-            "en": "Mobile filming in real conditions, vertical format ready for social media."
+            "fr": "",
+            "en": ""
           },
           "media": {
-            "type": "video",
-            "src": "video1.mp4",
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4Av59aq/",
             "poster": ""
           }
         },
         {
-          "id": "item2",
+          "id": "tiktok-2",
           "enabled": true,
-          "category": "clips",
-          "ratio": "horizontal",
+          "category": "reels",
+          "ratio": "vertical",
           "title": {
-            "fr": "Clip promotionnel",
-            "en": "Promotional clip"
+            "fr": "Réalisation 2",
+            "en": "Project 2"
           },
           "desc": {
-            "fr": "Montage dynamique pensé pour capter l'attention dès les premières secondes.",
-            "en": "Dynamic edit designed to grab attention from the very first seconds."
+            "fr": "",
+            "en": ""
           },
           "media": {
-            "type": "video",
-            "src": "video2.mp4",
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4AcJEY8/",
+            "poster": ""
+          }
+        },
+        {
+          "id": "tiktok-3",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Réalisation 3",
+            "en": "Project 3"
+          },
+          "desc": {
+            "fr": "",
+            "en": ""
+          },
+          "media": {
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4AvTBWd/",
+            "poster": ""
+          }
+        },
+        {
+          "id": "tiktok-4",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Réalisation 4",
+            "en": "Project 4"
+          },
+          "desc": {
+            "fr": "",
+            "en": ""
+          },
+          "media": {
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4AvnVCu/",
+            "poster": ""
+          }
+        },
+        {
+          "id": "tiktok-5",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Réalisation 5",
+            "en": "Project 5"
+          },
+          "desc": {
+            "fr": "",
+            "en": ""
+          },
+          "media": {
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4AcJeLo/",
+            "poster": ""
+          }
+        },
+        {
+          "id": "tiktok-6",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Réalisation 6",
+            "en": "Project 6"
+          },
+          "desc": {
+            "fr": "",
+            "en": ""
+          },
+          "media": {
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4AvVaab/",
+            "poster": ""
+          }
+        },
+        {
+          "id": "tiktok-7",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Réalisation 7",
+            "en": "Project 7"
+          },
+          "desc": {
+            "fr": "",
+            "en": ""
+          },
+          "media": {
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4AvcTce/",
+            "poster": ""
+          }
+        },
+        {
+          "id": "tiktok-8",
+          "enabled": true,
+          "category": "reels",
+          "ratio": "vertical",
+          "title": {
+            "fr": "Réalisation 8",
+            "en": "Project 8"
+          },
+          "desc": {
+            "fr": "",
+            "en": ""
+          },
+          "media": {
+            "type": "tiktok",
+            "src": "https://vt.tiktok.com/ZS4AcYUyb/",
             "poster": ""
           }
         },
@@ -257,44 +371,6 @@
           }
         },
         {
-          "id": "item4",
-          "enabled": true,
-          "category": "reels",
-          "ratio": "vertical",
-          "title": {
-            "fr": "Storytelling — Événement",
-            "en": "Storytelling — Event"
-          },
-          "desc": {
-            "fr": "Une histoire racontée en quelques plans, pensée pour les Reels et TikTok.",
-            "en": "A story told in a few shots, built for Reels and TikTok."
-          },
-          "media": {
-            "type": "video",
-            "src": "video3.mp4",
-            "poster": ""
-          }
-        },
-        {
-          "id": "item5",
-          "enabled": true,
-          "category": "clips",
-          "ratio": "horizontal",
-          "title": {
-            "fr": "Montage créatif — Teaser",
-            "en": "Creative edit — Teaser"
-          },
-          "desc": {
-            "fr": "Rythme, transitions et sound design pour un teaser qui donne envie d'en voir plus.",
-            "en": "Pace, transitions and sound design for a teaser that leaves you wanting more."
-          },
-          "media": {
-            "type": "video",
-            "src": "video4.mp4",
-            "poster": ""
-          }
-        },
-        {
           "id": "item6",
           "enabled": true,
           "category": "photos",
@@ -310,44 +386,6 @@
           "media": {
             "type": "image",
             "src": "photo2.jpg"
-          }
-        },
-        {
-          "id": "item7",
-          "enabled": true,
-          "category": "reels",
-          "ratio": "vertical",
-          "title": {
-            "fr": "Coulisses de tournage",
-            "en": "Behind the scenes"
-          },
-          "desc": {
-            "fr": "L'envers du décor, format court et vertical pour vos réseaux.",
-            "en": "Behind the scenes footage, short vertical format for your socials."
-          },
-          "media": {
-            "type": "video",
-            "src": "video5.mp4",
-            "poster": ""
-          }
-        },
-        {
-          "id": "item8",
-          "enabled": true,
-          "category": "clips",
-          "ratio": "horizontal",
-          "title": {
-            "fr": "Reportage court",
-            "en": "Short documentary"
-          },
-          "desc": {
-            "fr": "Un format plus long pour raconter un projet en profondeur.",
-            "en": "A longer format to tell a project's story in depth."
-          },
-          "media": {
-            "type": "video",
-            "src": "video6.mp4",
-            "poster": ""
           }
         },
         {

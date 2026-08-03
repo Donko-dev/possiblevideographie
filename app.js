@@ -353,6 +353,23 @@
       media.appendChild(img);
       media.dataset.mediaType = "image";
       media.dataset.mediaSrc = item.media.src || "";
+    } else if (item.media && item.media.type === "tiktok") {
+      // Vidéo hébergée sur TikTok (pas de fichier local) : vignette + badge, redirige
+      // vers la vraie vidéo TikTok au clic (nécessite une connexion internet).
+      const img = el("img");
+      img.src = (item.media && item.media.poster) || placeholderMedia(t("pc.placeholder", lang), idx);
+      img.alt = textField(item.title, lang);
+      img.loading = "lazy";
+      img.onerror = function () { this.onerror = null; this.src = placeholderMedia(t("pc.placeholder", lang), idx); };
+      media.appendChild(img);
+      const tiktokBadge = el("span", "pc-tiktok-badge", icon("tiktok") + '<em>TikTok</em>');
+      media.appendChild(tiktokBadge);
+      const playBtn = el("button", "pc-play", icon("play"));
+      playBtn.type = "button";
+      playBtn.setAttribute("aria-label", t("play.aria", lang));
+      media.appendChild(playBtn);
+      media.dataset.mediaType = "tiktok";
+      media.dataset.mediaSrc = (item.media && item.media.src) || "";
     } else {
       const video = el("video");
       video.muted = true; video.loop = true; video.playsInline = true; video.preload = "metadata";
@@ -770,10 +787,15 @@
         wrap.addEventListener("mouseenter", () => { video.play().catch(() => {}); });
         wrap.addEventListener("mouseleave", () => { video.pause(); video.currentTime = 0; });
       }
-      // Clic (photo ou vidéo) => ouvre le lightbox en grand, sans quitter la page.
+      // Clic : TikTok => ouvre la vraie vidéo sur TikTok (nouvel onglet, nécessite internet).
+      // Photo/vidéo locale => ouvre le lightbox en grand, sans quitter la page.
       wrap.addEventListener("click", () => {
         const { mediaType, mediaSrc, mediaTitle } = wrap.dataset;
         if (!mediaSrc) return;
+        if (mediaType === "tiktok") {
+          window.open(mediaSrc, "_blank", "noopener");
+          return;
+        }
         if (video) { video.pause(); }
         openMediaLightbox(mediaType, mediaSrc, mediaTitle || "");
       });
