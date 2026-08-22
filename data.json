@@ -445,8 +445,16 @@
         "fr": "Basé au Bénin, j'accompagne particuliers, entreprises et événements dans la création de contenus vidéo et photo qui racontent une histoire vraie.",
         "en": "Based in Benin, I help individuals, businesses and events create video and photo content that tells a real story."
       },
-      "photoMain": "about-main.jpg",
-      "photoInset": "about-inset.jpg",
+      "photoMain": [
+        "about-main.jpg",
+        "hero-photographer.jpg",
+        "about-inset.jpg"
+      ],
+      "photoInset": [
+        "about-inset.jpg",
+        "about-main.jpg",
+        "hero-photographer.jpg"
+      ],
       "photoAlt": {
         "fr": "Le vidéaste de Possible Vidéographie sur le terrain",
         "en": "Possible Vidéographie's videographer in the field"
@@ -534,8 +542,14 @@
         "fr": "Vidéaste • Cadreur • Réalisateur",
         "en": "Videographer • Camera Operator • Director"
       },
-      "photoMain": "quote-main.jpg",
-      "photoInset": "quote-inset.jpg",
+      "photoMain": [
+        "quote-main.jpg",
+        "quote-inset.jpg"
+      ],
+      "photoInset": [
+        "quote-inset.jpg",
+        "quote-main.jpg"
+      ],
       "photoAlt": {
         "fr": "Le vidéaste de Possible Vidéographie lors d'une prestation événementielle",
         "en": "Possible Vidéographie's videographer working an event"

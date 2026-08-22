@@ -13,6 +13,8 @@ sur GitHub **depuis un téléphone**, en une seule sélection multiple de
 fichiers (les téléphones ne permettent pas d'envoyer un dossier entier).
 
 > **🆕 Dernière mise à jour :**
+> - Les photos "À propos" et "Citation" (grande + médaillon) peuvent maintenant **défiler automatiquement en fondu enchaîné**, en continu, si vous en ajoutez plusieurs par emplacement (admin, panneaux "À propos" / "Citation").
+> - Confirmation Open Graph : le logo au partage était déjà correctement configuré (voir section 7) — vérifiez juste que la correction a bien été appliquée sur GitHub.
 > - Les **8 vraies vidéos TikTok** sont intégrées dans le portfolio — au clic, redirection vers la vidéo sur TikTok.
 > - Nouvelle section **Contrats & Partenariats** (boutons WhatsApp/Appel/Email connectés à vos coordonnées).
 > - Vidéos et photos du portfolio désormais **visualisables en grand directement sur la page** (lightbox), sans quitter le site.
@@ -124,6 +126,14 @@ voir la version en ligne actuelle.
 > nécessaire pour éditer réellement le contenu — ce n'est pas contournable,
 > c'est une protection du navigateur, pas un bug de l'outil.
 
+> **🔄 Photos qui défilent automatiquement (À propos / Citation) :** dans
+> l'admin, les photos "principale" et "en médaillon" de ces deux sections
+> acceptent maintenant **plusieurs images**. Une seule = photo fixe, comme
+> avant. Deux ou plus = elles défilent automatiquement en fondu enchaîné,
+> en continu (environ toutes les 4,5 secondes), sans jamais montrer la même
+> photo dans les deux cadres en même temps. Ajoutez/retirez des photos
+> depuis le panneau "À propos" ou "Citation" comme n'importe quelle image.
+
 ---
 
 ## 5. Ajouter vos vraies vidéos / photos
@@ -191,9 +201,12 @@ remplacer sur GitHub — voir section 5.)*
   Safari ne propose pas d'installation automatique : le bouton ouvre des
   instructions ("Partager" → "Sur l'écran d'accueil"), c'est une limite d'iOS.
 - **Aperçu de lien avec logo (WhatsApp, Instagram Story, etc.)** : géré via les
-  balises Open Graph dans `index.html` + `og-image.png`. Ça ne fonctionne
-  qu'une fois le site réellement en ligne — pensez à mettre à jour
-  `meta.siteUrl` dans `data.json` (étape 2.7 ci-dessus).
+  balises Open Graph dans `index.html` (og:image, og:url, twitter:image) +
+  `og-image.png`. **C'est déjà configuré avec votre vraie adresse**
+  (`https://donko-dev.github.io/possiblevideographie/`) — vérifiez juste que
+  cette version d'`index.html` est bien celle publiée sur GitHub. Ça ne
+  fonctionne que sur le site réellement en ligne (pas en local), et WhatsApp
+  peut mettre 1 à 2 jours à rafraîchir l'aperçu la toute première fois.
 - **Vidéos TikTok intégrées** : utilise le module officiel `embed.js` de
   TikTok (chargé uniquement quand la section devient visible, et seulement
   en ligne). Le reste du site (portfolio, tarifs, contact...) fonctionne

@@ -452,6 +452,35 @@
   /* ============================================================================
      RENDU : À PROPOS
      ============================================================================ */
+  /* ============================================================================
+     ROTATION PHOTO (fondu enchaîné continu, pour les zones photo à plusieurs images)
+     ============================================================================ */
+  function renderPhotoRotator(container, images, alt) {
+    if (!container) return;
+    if (container._rotationTimer) { clearInterval(container._rotationTimer); container._rotationTimer = null; }
+    const list = (Array.isArray(images) ? images : images ? [images] : []).filter(Boolean);
+    container.innerHTML = "";
+    if (!list.length) return;
+    list.forEach((src, i) => {
+      const img = el("img", "photo-layer" + (i === 0 ? " is-active" : ""));
+      img.src = src;
+      img.alt = i === 0 ? (alt || "") : "";
+      img.loading = i === 0 ? "eager" : "lazy";
+      container.appendChild(img);
+    });
+    if (list.length > 1) startPhotoRotation(container);
+  }
+  function startPhotoRotation(container) {
+    let idx = 0;
+    container._rotationTimer = setInterval(() => {
+      const layers = container.querySelectorAll(".photo-layer");
+      if (layers.length < 2) return;
+      layers[idx].classList.remove("is-active");
+      idx = (idx + 1) % layers.length;
+      layers[idx].classList.add("is-active");
+    }, 4500);
+  }
+
   function renderAbout(data, lang) {
     const sec = document.getElementById("a-propos");
     const cfg = (data.sections && data.sections.about) || {};
@@ -464,11 +493,12 @@
     setText("aboutLede", textField(cfg.lede, lang));
 
     const mainImg = document.getElementById("aboutPhotoMain");
-    if (mainImg) { mainImg.src = cfg.photoMain || ""; mainImg.alt = textField(cfg.photoAlt, lang); }
+    renderPhotoRotator(mainImg, cfg.photoMain, textField(cfg.photoAlt, lang));
     const insetImg = document.getElementById("aboutPhotoInset");
-    if (insetImg && cfg.photoInset) { insetImg.src = cfg.photoInset; insetImg.alt = ""; }
+    const hasInset = Array.isArray(cfg.photoInset) ? cfg.photoInset.filter(Boolean).length > 0 : Boolean(cfg.photoInset);
+    if (hasInset) renderPhotoRotator(insetImg, cfg.photoInset, "");
     const insetWrap = document.getElementById("aboutPhotoInsetWrap");
-    if (insetWrap) insetWrap.hidden = !cfg.photoInset;
+    if (insetWrap) insetWrap.hidden = !hasInset;
 
     const grid = document.getElementById("skillsGrid");
     clear(grid);
@@ -497,11 +527,12 @@
     setText("quoteAuthorRole", textField(cfg.authorRole, lang));
 
     const mainImg = document.getElementById("quotePhotoMain");
-    if (mainImg) { mainImg.src = cfg.photoMain || ""; mainImg.alt = textField(cfg.photoAlt, lang); }
+    renderPhotoRotator(mainImg, cfg.photoMain, textField(cfg.photoAlt, lang));
     const insetImg = document.getElementById("quotePhotoInset");
-    if (insetImg && cfg.photoInset) { insetImg.src = cfg.photoInset; insetImg.alt = ""; }
+    const hasInset = Array.isArray(cfg.photoInset) ? cfg.photoInset.filter(Boolean).length > 0 : Boolean(cfg.photoInset);
+    if (hasInset) renderPhotoRotator(insetImg, cfg.photoInset, "");
     const insetWrap = document.getElementById("quotePhotoInsetWrap");
-    if (insetWrap) insetWrap.hidden = !cfg.photoInset;
+    if (insetWrap) insetWrap.hidden = !hasInset;
   }
 
   /* ============================================================================
