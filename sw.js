@@ -2,17 +2,26 @@
    POSSIBLE VIDÉOGRAPHIE — Service Worker
    Rend le site 100% fonctionnel hors-ligne (offline-first).
    Stratégie :
-   - "App shell" (HTML, CSS, JS, logo, icônes) : pré-mis en cache à l'installation,
-     puis servi en priorité depuis le cache (rapide + fonctionne sans réseau),
+   - Navigation (HTML), et fichiers de CODE (app.js, style.css, manifest.json) :
+     réseau en priorité, repli sur le cache hors-ligne. Ainsi, toute mise à
+     jour du site est vue dès le prochain chargement en ligne.
+   - Logo/icônes/photos de l'app shell : pré-mis en cache à l'installation,
+     puis servis en priorité depuis le cache (rapide + fonctionne sans réseau),
      avec mise à jour silencieuse en arrière-plan (stale-while-revalidate).
    - Médias lourds (vidéos/photos, ajoutés à la racine du site) : mis en
      cache automatiquement au fur et à mesure qu'ils sont consultés (tout
      fichier qui n'est pas dans APP_SHELL ci-dessous), afin de ne pas
      alourdir l'installation initiale.
    - Navigation hors-ligne sans page en cache -> repli automatique sur index.html.
+
+   ⚠️ IMPORTANT : à CHAQUE mise à jour de index.html, app.js, style.css ou de
+   la liste APP_SHELL ci-dessous, incrémentez VERSION. C'est ce qui force les
+   navigateurs des visiteurs déjà venus à repartir sur une base saine. Sans
+   ça, un visiteur déjà venu peut rester bloqué sur un mélange d'anciens et
+   de nouveaux fichiers pendant un moment.
    ============================================================================ */
 
-const VERSION = "v1.0.0";
+const VERSION = "v1.1.0";
 const SHELL_CACHE = `pv-shell-${VERSION}`;
 const MEDIA_CACHE = `pv-media-${VERSION}`;
 const CACHE_ALLOWLIST = [SHELL_CACHE, MEDIA_CACHE];
@@ -186,9 +195,36 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Tout le reste de l'app shell (CSS, JS, images, JSON) :
+  // Fichiers de CODE de l'app shell (JS, CSS, manifest) : réseau en priorité,
+  // comme data.json et la navigation. RAISON : contrairement aux images, ces
+  // fichiers changent à chaque mise à jour du site — les servir depuis le
+  // cache sans revérifier le réseau peut bloquer un visiteur sur une ancienne
+  // version pendant plusieurs visites (le Service Worker ne se met à jour que
+  // lorsque sw.js LUI-MÊME change ; sinon il continue de tourner tel quel).
+  if (url.pathname.endsWith("/app.js") || url.pathname.endsWith("app.js") ||
+      url.pathname.endsWith("/style.css") || url.pathname.endsWith("style.css") ||
+      url.pathname.endsWith("/manifest.json") || url.pathname.endsWith("manifest.json")) {
+    event.respondWith(
+      (async () => {
+        try {
+          const fresh = await fetch(request, { cache: "no-store" });
+          const cache = await caches.open(SHELL_CACHE);
+          if (fresh && fresh.status === 200) cache.put(request, fresh.clone());
+          return fresh;
+        } catch (err) {
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          throw err;
+        }
+      })()
+    );
+    return;
+  }
+
+  // Tout le reste de l'app shell (images, logo, icônes) :
   // stale-while-revalidate = réponse immédiate depuis le cache si dispo,
-  // puis rafraîchissement silencieux en arrière-plan.
+  // puis rafraîchissement silencieux en arrière-plan. Ces fichiers changent
+  // rarement et l'affichage instantané depuis le cache est un vrai gain.
   event.respondWith(
     (async () => {
       const cache = await caches.open(SHELL_CACHE);

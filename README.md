@@ -13,6 +13,7 @@ sur GitHub **depuis un téléphone**, en une seule sélection multiple de
 fichiers (les téléphones ne permettent pas d'envoyer un dossier entier).
 
 > **🆕 Dernière mise à jour :**
+> - **🐛 Correctif important (cache)** : les mises à jour du site (comme la rotation photo ci-dessous) pouvaient rester invisibles pour les visiteurs déjà venus sur le site, parfois indéfiniment. Corrigé — voir la section 7 "Mise à jour du site" pour le détail.
 > - Les photos "À propos" et "Citation" (grande + médaillon) peuvent maintenant **défiler automatiquement en fondu enchaîné**, en continu, si vous en ajoutez plusieurs par emplacement (admin, panneaux "À propos" / "Citation").
 > - Confirmation Open Graph : le logo au partage était déjà correctement configuré (voir section 7) — vérifiez juste que la correction a bien été appliquée sur GitHub.
 > - Les **8 vraies vidéos TikTok** sont intégrées dans le portfolio — au clic, redirection vers la vidéo sur TikTok.
@@ -164,6 +165,27 @@ site)" dans l'admin) — voir `LISEZ-MOI-videos.txt` pour la marche à suivre.
    fichier" de l'admin. Envoyez ensuite le fichier sur GitHub comme les
    autres (étape 2).
 
+**📸 Photos de la séance ("À propos" / "Citation") — comment les nommer :**
+Ces deux sections défilent maintenant automatiquement (voir section 4) —
+chaque nouvelle photo que vous ajoutez enrichit le défilement, au même
+rythme que les photos déjà en place. Deux façons de les ajouter, comme
+pour les photos du portfolio :
+
+- **Le plus simple** : admin → panneau "À propos" ou "Citation" → bouton
+  d'import de fichier sous chaque zone photo. Aucun nom à choisir, elle
+  s'intègre directement.
+- **Le plus léger** : déposez le fichier à la racine du site, puis tapez
+  son nom dans le même panneau. Dans ce cas, un nom clair aide à s'y
+  retrouver — suggestion : continuez la numérotation déjà en place :
+  - Pour "À propos" (photo grande) : `about-3.jpg`, `about-4.jpg`...
+  - Pour "À propos" (médaillon) : `about-inset-2.jpg`, `about-inset-3.jpg`...
+  - Pour "Citation" (photo grande) : `quote-3.jpg`, `quote-4.jpg`...
+  - Pour "Citation" (médaillon) : `quote-inset-2.jpg`, `quote-inset-3.jpg`...
+
+  Ce n'est qu'une suggestion pour rester organisé — n'importe quel nom de
+  fichier fonctionne tant qu'il correspond exactement à ce que vous tapez
+  dans l'admin (et que vous envoyez bien le fichier sur GitHub avec ce nom).
+
 ---
 
 ## 6. Remplacer un fichier directement sur GitHub (sans passer par data.json ni l'admin)
@@ -196,6 +218,20 @@ remplacer sur GitHub — voir section 5.)*
 
 ## 7. Points techniques à connaître
 
+- **🔄 Mise à jour du site (important)** : ce site fonctionne hors-ligne
+  grâce à un Service Worker qui met certains fichiers en cache sur l'appareil
+  du visiteur. Un **bug a été corrigé** dans cette mise à jour : jusqu'ici,
+  un visiteur déjà venu sur le site pouvait rester bloqué sur une ancienne
+  version (ancien code, sans les nouveautés) pendant un moment après chaque
+  mise à jour — parfois indéfiniment. Désormais, `index.html`, `app.js`,
+  `style.css` et `manifest.json` vérifient toujours le réseau en priorité :
+  un visiteur déjà venu voit vos mises à jour dès sa prochaine visite en
+  ligne (photos, logos, icônes restent servis instantanément depuis le
+  cache, pour un chargement rapide, avec mise à jour discrète en fond).
+  **Pour vous, côté site : rien à faire**, c'est automatique. Si un
+  changement semble ne pas s'appliquer chez vous, un simple rechargement de
+  la page suffit maintenant (`Ctrl+F5` / tirer vers le bas sur mobile) — plus
+  besoin de vider le cache du navigateur.
 - **PWA / Installation** : le bouton "Installer l'app" apparaît automatiquement
   quand le navigateur le permet (Chrome/Edge Android & desktop). Sur iPhone/iPad,
   Safari ne propose pas d'installation automatique : le bouton ouvre des
@@ -217,13 +253,10 @@ remplacer sur GitHub — voir section 5.)*
   l'admin (panneau "Tarifs").
 - **Couleurs / polices** : tout se change dans l'admin (panneau "Général"),
   sans toucher au CSS.
-- **Hors-ligne** : le Service Worker (`sw.js`) met en cache l'app (HTML/CSS/JS/
-  images) à la première visite. Comme la structure est aplatie, il distingue
-  désormais les "gros médias à mettre en cache à la demande" (vos
-  vidéos/photos) des "fichiers essentiels" par leur nom plutôt que par un
-  sous-dossier — le comportement reste identique pour vos visiteurs.
-  `data.json` est rechargé en priorité depuis le réseau quand vous êtes en
-  ligne, et servi depuis le cache si vous êtes hors-ligne.
+- **Hors-ligne** : le Service Worker (`sw.js`) met en cache l'app à la
+  première visite, pour qu'elle fonctionne sans connexion. Les gros médias
+  (vos vidéos/photos ajoutées) sont mis en cache à la demande, au fur et à
+  mesure qu'ils sont consultés.
 
 ---
 
